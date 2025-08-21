@@ -1,0 +1,42 @@
+import React from "react";
+import { Pressable, Image as DefaultImage } from "react-native";
+import { hp, wp } from "@services/dimension";
+import { Images } from "@services/images";
+import { AnimatView, fade } from "@component/animation";
+import { Appstyles, LogoStyle } from "@services/stylesApp";
+import { Image } from "expo-image";
+import { Utils } from "@services/utils";
+
+export const LogoText = (props: any) => {
+  return (
+    <AnimatView
+      animation={fade?.fadeIn}
+      duration={3000}
+      style={{ alignItems: "center", gap: hp("1%") }}
+    >
+      <Image source={Images.logo} style={LogoStyle.logo} />
+      <Image source={Images.logotext} style={LogoStyle.logot} />
+    </AnimatView>
+  );
+};
+
+export const PlayerImage = (props: any) => {
+  const { item, onPressImage, image } = props;
+  return (
+    <Pressable onPress={onPressImage ? () => onPressImage(item) : undefined}>
+      {Utils.isAndroid ? (
+        <Image
+          source={image ? { uri: image } : Images.nonprofile}
+          placeholder={Images.nonprofile}
+          style={Appstyles.playerImg}
+        />
+      ) : (
+        <DefaultImage
+          source={image ? { uri: image } : Images.nonprofile}
+          defaultSource={Images.nonprofile}
+          style={Appstyles.playerImg}
+        />
+      )}
+    </Pressable>
+  );
+};

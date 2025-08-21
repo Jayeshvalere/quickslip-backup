@@ -1,0 +1,233 @@
+[
+    {
+      "_id": "678a4747b70fa595017eeb42",
+      "leagueName": "UAE Federation Cup",
+      "cc": "ae",
+      "sportId": "67778923d62b7be7cc5ad476",
+      "isDeleted": false,
+      "isFromApi": true,
+      "__v": 0,
+      "createdAt": "2025-01-17T12:04:23.310Z",
+      "updatedAt": "2025-01-17T12:04:23.310Z"
+    },
+    {
+      "_id": "678a4747b70fa595017eeb82",
+      "leagueName": "UAE President's Cup",
+      "cc": "ae",
+      "sportId": "67778923d62b7be7cc5ad476",
+      "isDeleted": false,
+      "isFromApi": true,
+      "__v": 0,
+      "createdAt": "2025-01-17T12:04:23.312Z",
+      "updatedAt": "2025-01-17T12:04:23.312Z"
+    },
+    {
+      "_id": "678a4747b70fa595017eec18",
+      "leagueName": "UAE Dubai IBC",
+      "cc": "ae",
+      "sportId": "67778923d62b7be7cc5ad476",
+      "isDeleted": false,
+      "isFromApi": true,
+      "__v": 0,
+      "createdAt": "2025-01-17T12:04:23.315Z",
+      "updatedAt": "2025-01-17T12:04:23.315Z"
+    },
+    {
+      "_id": "678a4747b70fa595017eec5d",
+      "leagueName": "UAE League",
+      "cc": "ae",
+      "sportId": "67778923d62b7be7cc5ad476",
+      "isDeleted": false,
+      "isFromApi": true,
+      "__v": 0,
+      "createdAt": "2025-01-17T12:04:23.316Z",
+      "updatedAt": "2025-01-17T12:04:23.316Z"
+    },
+    {
+      "_id": "678a4747b70fa595017ef075",
+      "leagueName": "Andorra Super Cup",
+      "cc": "ad",
+      "sportId": "67778923d62b7be7cc5ad458",
+      "isDeleted": false,
+      "isFromApi": true,
+      "__v": 0,
+      "createdAt": "2025-01-17T12:04:23.343Z",
+      "updatedAt": "2025-01-17T12:04:23.343Z"
+    },
+    {
+      "_id": "678a4747b70fa595017ef142",
+      "leagueName": "UAE Second Division",
+      "cc": "ae",
+      "sportId": "67778923d62b7be7cc5ad458",
+      "isDeleted": false,
+      "isFromApi": true,
+      "__v": 0,
+      "createdAt": "2025-01-17T12:04:23.347Z",
+      "updatedAt": "2025-01-17T12:04:23.347Z"
+    },
+    {
+      "_id": "678a4747b70fa595017ef1cf",
+      "leagueName": "Andorra Play-Offs",
+      "cc": "ad",
+      "sportId": "67778923d62b7be7cc5ad458",
+      "isDeleted": false,
+      "isFromApi": true,
+      "__v": 0,
+      "createdAt": "2025-01-17T12:04:23.350Z",
+      "updatedAt": "2025-01-17T12:04:23.350Z"
+    },
+    {
+      "_id": "678a4747b70fa595017ef212",
+      "leagueName": "Andorra Cup",
+      "cc": "ad",
+      "sportId": "67778923d62b7be7cc5ad458",
+      "isDeleted": false,
+      "isFromApi": true,
+      "__v": 0,
+      "createdAt": "2025-01-17T12:04:23.350Z",
+      "updatedAt": "2025-01-17T12:04:23.350Z"
+    },
+    {
+      "_id": "678a4747b70fa595017ef244",
+      "leagueName": "Andorra Second Division",
+      "cc": "ad",
+      "sportId": "67778923d62b7be7cc5ad458",
+      "isDeleted": false,
+      "isFromApi": true,
+      "__v": 0,
+      "createdAt": "2025-01-17T12:04:23.351Z",
+      "updatedAt": "2025-01-17T12:04:23.351Z"
+    },
+    {
+      "_id": "678a4747b70fa595017ef262",
+      "leagueName": "UAE U21 Cup",
+      "cc": "ae",
+      "sportId": "67778923d62b7be7cc5ad458",
+      "isDeleted": false,
+      "isFromApi": true,
+      "__v": 0,
+      "createdAt": "2025-01-17T12:04:23.351Z",
+      "updatedAt": "2025-01-17T12:04:23.351Z"
+    },
+    {
+      "_id": "678a4747b70fa595017ef275",
+      "leagueName": "Andorra Premier Division",
+      "cc": "ad",
+      "sportId": "67778923d62b7be7cc5ad458",
+      "isDeleted": false,
+      "isFromApi": true,
+      "__v": 0,
+      "createdAt": "2025-01-17T12:04:23.352Z",
+      "updatedAt": "2025-01-17T12:04:23.352Z"
+    },
+    {
+      "_id": "678a4747b70fa595017ef2d8",
+      "leagueName": "UAE Play-Offs",
+      "cc": "ae",
+      "sportId": "67778923d62b7be7cc5ad458",
+      "isDeleted": false,
+      "isFromApi": true,
+      "__v": 0,
+      "createdAt": "2025-01-17T12:04:23.353Z",
+      "updatedAt": "2025-01-17T12:04:23.353Z"
+    },
+    {
+      "_id": "678a4747b70fa595017ef32e",
+      "leagueName": "UAE Youth League",
+      "cc": "ae",
+      "sportId": "67778923d62b7be7cc5ad458",
+      "isDeleted": false,
+      "isFromApi": true,
+      "__v": 0,
+      "createdAt": "2025-01-17T12:04:23.354Z",
+      "updatedAt": "2025-01-17T12:04:23.354Z"
+    },
+    {
+      "_id": "678a4747b70fa595017ef54e",
+      "leagueName": "UAE Division 1",
+      "cc": "ae",
+      "sportId": "67778923d62b7be7cc5ad458",
+      "isDeleted": false,
+      "isFromApi": true,
+      "__v": 0,
+      "createdAt": "2025-01-17T12:04:23.367Z",
+      "updatedAt": "2025-01-17T12:04:23.367Z"
+    },
+    {
+      "_id": "678a4747b70fa595017ef574",
+      "leagueName": "Antigua & Barbuda Premier Division",
+      "cc": "ag",
+      "sportId": "67778923d62b7be7cc5ad458",
+      "isDeleted": false,
+      "isFromApi": true,
+      "__v": 0,
+      "createdAt": "2025-01-17T12:04:23.367Z",
+      "updatedAt": "2025-01-17T12:04:23.367Z"
+    },
+    {
+      "_id": "678a4747b70fa595017ef58d",
+      "leagueName": "UAE U19 Cup",
+      "cc": "ae",
+      "sportId": "67778923d62b7be7cc5ad458",
+      "isDeleted": false,
+      "isFromApi": true,
+      "__v": 0,
+      "createdAt": "2025-01-17T12:04:23.367Z",
+      "updatedAt": "2025-01-17T12:04:23.367Z"
+    },
+    {
+      "_id": "678a4747b70fa595017ef5c5",
+      "leagueName": "UAE U19 League",
+      "cc": "ae",
+      "sportId": "67778923d62b7be7cc5ad458",
+      "isDeleted": false,
+      "isFromApi": true,
+      "__v": 0,
+      "createdAt": "2025-01-17T12:04:23.367Z",
+      "updatedAt": "2025-01-17T12:04:23.367Z"
+    },
+    {
+      "_id": "678a4747b70fa595017ef5df",
+      "leagueName": "UAE Reserve League",
+      "cc": "ae",
+      "sportId": "67778923d62b7be7cc5ad458",
+      "isDeleted": false,
+      "isFromApi": true,
+      "__v": 0,
+      "createdAt": "2025-01-17T12:04:23.368Z",
+      "updatedAt": "2025-01-17T12:04:23.368Z"
+    },
+    {
+      "_id": "678a4747b70fa595017ef5f1",
+      "leagueName": "UAE Premier League",
+      "cc": "ae",
+      "sportId": "67778923d62b7be7cc5ad458",
+      "isDeleted": false,
+      "isFromApi": true,
+      "__v": 0,
+      "createdAt": "2025-01-17T12:04:23.368Z",
+      "updatedAt": "2025-01-17T12:04:23.368Z"
+    },
+    {
+      "_id": "678a4747b70fa595017ef60a",
+      "leagueName": "UAE Super Cup",
+      "cc": "ae",
+      "sportId": "67778923d62b7be7cc5ad458",
+      "isDeleted": false,
+      "isFromApi": true,
+      "__v": 0,
+      "createdAt": "2025-01-17T12:04:23.368Z",
+      "updatedAt": "2025-01-17T12:04:23.368Z"
+    },
+    {
+      "_id": "678a4747b70fa595017ef700",
+      "leagueName": "UAE Cup",
+      "cc": "ae",
+      "sportId": "67778923d62b7be7cc5ad458",
+      "isDeleted": false,
+      "isFromApi": true,
+      "__v": 0,
+      "createdAt": "2025-01-17T12:04:23.370Z",
+      "updatedAt": "2025-01-17T12:04:23.370Z"
+    }
+  ]

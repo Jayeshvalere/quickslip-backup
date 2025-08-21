@@ -1,0 +1,68 @@
+https://docs.expo.dev/get-started/installation/
+
+create apk- https://dev.to/chinmaymhatre/how-to-generate-apk-using-react-native-expo-kae
+
+Expo Credential-
+Email- wonga@gmail.com
+username- wonga
+Password- Sharon@5678
+"extra": {
+"eas": {
+"projectId": "fe73478e-70b2-410c-81ef-5d3b9144f16a"
+}
+},
+
+sharonrai
+"extra": {
+"eas": {
+"projectId": "1acde9c6-6fc2-4040-a4f5-92fb70dc4fa9"
+}
+}
+
+Add Project-
+eas whoami
+eas logout
+eas login
+eas init --id fe73478e-70b2-410c-81ef-5d3b9144f16a
+
+To update build-
+-- eas update --branch [branch-name] --message "[message]"
+
+To create apk build-
+-- eas build -p android --profile preview
+-- eas build -p ios --profile preview
+
+To create aab build-
+-- eas build -p android
+
+To upload on testflight-
+-- eas build -p ios
+-- eas submit -p ios --latest
+
+"android": {
+"adaptiveIcon": {
+"foregroundImage": "./assets/adaptive-icon.png",
+"backgroundColor": "#000000"
+},
+"softwareKeyboardLayoutMode": "pan",
+"windowSoftInputMode":"adjustPan",
+"package": "com.appName",
+"networkSecurityConfig": {
+"cleartextTrafficPermitted": true
+}
+},
+
+"userInterfaceStyle": "light",
+"splash": {
+"image": "./assets/splash.png",
+"resizeMode": "cover",
+"backgroundColor": "#000000"
+},
+
+{
+"expo": {
+"runtimeVersion": {
+"policy": "nativeVersion"
+}
+}
+}
