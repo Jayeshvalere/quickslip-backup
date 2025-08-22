@@ -15,6 +15,7 @@ import { Utils } from "@services/utils";
 import { useRegisterMutation } from "@api/auth";
 import { ErrorToast, SuccessToast } from "@component/toast";
 import { Functions } from "@services/functions";
+import { validatePassword } from "@services/passwordValidation";
 
 const RegisterScreen = (props: any) => {
   const { navigation } = props;
@@ -120,6 +121,7 @@ const RegisterScreen = (props: any) => {
           <MyTextInput
             value={password}
             onChangeText={setPassword}
+            maxLength={32}
             secureTextEntry={true}
             label={"password"}
           />
@@ -141,6 +143,16 @@ const RegisterScreen = (props: any) => {
               } else if (!Functions.isEmailValid(email)) {
                 ErrorToast("Please fill valid email address");
                 return;
+              } else {
+                const passStatus = validatePassword(password);
+                if (!passStatus.status) {
+                  ErrorToast(
+                    passStatus?.message
+                      ? passStatus.message
+                      : "Invalid Password"
+                  );
+                  return;
+                }
               }
               const payload = {
                 username,

@@ -12,6 +12,7 @@ import { fonts } from "@services/fontCustom";
 import { ErrorToast, SuccessToast } from "@component/toast";
 import { navigating } from "@navigation/navigate";
 import { useResetpasswordMutation } from "@api/auth";
+import { validatePassword } from "@services/passwordValidation";
 
 const CreatePasswordScreen = (props: any) => {
   const { navigation, route } = props;
@@ -47,6 +48,7 @@ const CreatePasswordScreen = (props: any) => {
           <MyTextInput
             secureTextEntry={true}
             value={password}
+            maxLength={32}
             onChangeText={setPassword}
             label={"Enter new password"}
           />
@@ -65,6 +67,23 @@ const CreatePasswordScreen = (props: any) => {
                 ErrorToast("Please fill all required fields");
                 return;
               }
+              const passStatus = validatePassword(password);
+              if (!passStatus.status) {
+                ErrorToast(
+                  passStatus?.message ? passStatus.message : "Invalid Password"
+                );
+                return;
+              }
+
+              if (!password) {
+                ErrorToast("Please enter a password.");
+                return;
+              }
+              if (!confirmPassword) {
+                ErrorToast("Please confirm your password.");
+                return;
+              }
+
               if (password !== confirmPassword) {
                 ErrorToast("Passwords do not match");
                 return;

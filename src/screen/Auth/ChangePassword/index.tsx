@@ -10,6 +10,7 @@ import Appcolors from "@services/colors";
 import { fonts } from "@services/fontCustom";
 import { ErrorToast, SuccessToast } from "@component/toast";
 import { useChangepasswordMutation } from "@api/auth";
+import { validatePassword } from "@services/passwordValidation";
 
 const ChangePasswordScreen = (props: any) => {
   const { navigation, route } = props;
@@ -32,17 +33,9 @@ const ChangePasswordScreen = (props: any) => {
       return;
     }
 
-    if (password.length < 8) {
-      ErrorToast("Password must be at least 8 characters long");
-      return;
-    }
-
-    const isValidPassword = /^(?=.*[A-Za-z0-9])[\w@-]+$/.test(password);
-    if (!isValidPassword) {
-      ErrorToast(
-        "Password must contain letters or numbers",
-        "Can't be only spaces or dots"
-      );
+    const passStatus = validatePassword(password);
+    if (!passStatus.status) {
+      ErrorToast(passStatus?.message ? passStatus.message : "Invalid Password");
       return;
     }
 
@@ -85,6 +78,7 @@ const ChangePasswordScreen = (props: any) => {
           <MyTextInput
             secureTextEntry={true}
             value={password}
+            maxLength={32}
             onChangeText={setPassword}
             label={"Enter new password"}
           />
