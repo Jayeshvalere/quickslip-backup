@@ -51,3 +51,5 @@ yarn-error.*
 
 # typescript
 *.tsbuildinfo
+# react-native-config codegen
+ios/tmp.xcconfig

@@ -1,4 +1,4 @@
-package com.quickslip
+package com.quickslip.valere
 
 import android.app.Application
 import android.content.res.Configuration

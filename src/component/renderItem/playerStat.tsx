@@ -24,7 +24,6 @@ export const PlayerStats = memo((props: any) => {
   const [increDecre, setIncreDecre] = useState(false);
   const slipList = useSelector(getPicksList) || [];
 
-  console.log("slipList", slipList);
 
   const lable_name = childItem?.lable_name;
   const lable_value = childItem?.lable_value;
@@ -39,18 +38,12 @@ export const PlayerStats = memo((props: any) => {
   }, [slipList, item, childItem]);
 
   const points = useMemo(() => {
-    console.log("selectValue", selectValue);
     return selectValue?.updated_value ?? lable_value;
   }, [selectValue, lable_value]);
 
-  console.log("lable_value", lable_value);
-  console.log("points", points);
   const check = parseFloat(points) - parseFloat(lable_value ?? "0");
 
   const gdcolor = useMemo(() => {
-    console.log("check", check);
-    console.log("selectValue?.type", selectValue?.type);
-
     if (check === 0) return colors.transparentgd;
     if (
       (selectValue?.type === "less" && check < 0) ||
@@ -135,6 +128,7 @@ export const PlayerStats = memo((props: any) => {
   }, [slipList, item, lable_name]);
 
   const ButtonDisable = (type: any) => {
+    console.log("placeBet", childItem?.isDecrease);
     const DisBtn = placeBet ? (checkStat ? false : true) : false;
     switch (type) {
       case "less":

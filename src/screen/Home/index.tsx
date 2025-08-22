@@ -18,7 +18,6 @@ import { SheetManager } from "react-native-actions-sheet";
 import { getCcList } from "@redux/country";
 
 const LobbyScreen = (props: any) => {
-  console.log("LobbyScreen",props);
   const [visible, setVisible] = useState(false);
   const [reloading, setReLoad] = useState(false);
   const [initialLoad, setInitialLoad] = useState(true);
@@ -55,7 +54,6 @@ const LobbyScreen = (props: any) => {
   const RefetchData = useCallback(() => {
     // if (ccList?.length > 0) {
     refetch().then(async (res) => {
-      console.log("RefetchData",res);
       setLeagues(res?.data?.data || []);
       if (initialLoad) {
         setLeagueId(res?.data?.data?.[0]?.leagueId);
@@ -85,7 +83,6 @@ const LobbyScreen = (props: any) => {
   useFocusEffect(RefetchData);
 
   const handleLeaguePress = (leagueID: any) => {
-    console.log("handleLeaguePress",leagueID);
     setReLoad(true);
     if (leagueID === leagueId) {
       getPlayers();

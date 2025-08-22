@@ -30,13 +30,11 @@ export const LeagueList = (props: any) => {
   }, [selectedLeagueId]);
 
   const onSelect = (leagueID: any) => {
-    console.log("onSelect",leagueID);
     setSelect(leagueID);
     if (onPress) onPress(leagueID);
   };
 
   const renderItem = ({ item, index }: any) => {
-    console.log("renderItem",item);
     return (
       <View key={index}>
         <LeagueItem

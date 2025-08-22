@@ -5,7 +5,6 @@ export const downloadFile = async (pdfUrl: any) => {
   const permissions =
     await StorageAccessFramework.requestDirectoryPermissionsAsync();
   if (!permissions.granted) {
-    console.log("Permission not granted");
     return;
   }
 
@@ -13,8 +12,6 @@ export const downloadFile = async (pdfUrl: any) => {
     const fileUri = FileSystem.documentDirectory + "downloaded-file.pdf";
 
     const { uri } = await FileSystem.downloadAsync(pdfUrl, fileUri);
-
-    console.log("File downloaded to:", uri);
   } catch (error) {
     console.error("Error downloading the file:", error);
   }

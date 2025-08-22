@@ -20,7 +20,6 @@ const PromoScreen = (props: any) => {
     refetch().then(async (res) => setPromoList(res?.data?.data || []));
   }, []);
   useFocusEffect(RefetchData);
-  console.log("promoList",promoList.length);
   const renderItem = ({ item, index }: any) => {
     
     return (

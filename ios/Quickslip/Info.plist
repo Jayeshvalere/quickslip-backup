@@ -27,7 +27,7 @@
       <dict>
         <key>CFBundleURLSchemes</key>
         <array>
-          <string>com.quickslip</string>
+          <string>com.quickslip.valere</string>
         </array>
       </dict>
       <dict>

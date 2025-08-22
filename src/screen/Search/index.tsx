@@ -26,7 +26,7 @@ const SearchScreen = (props: any) => {
   const params = useMemo(() => {
     return search + "&country=" + ccList?.toString();
   }, [search, ccList]);
-
+console.log("ccList", params);
   const { data, isFetching } = useSearchQuery(params);
   const slipList = useSelector(getPicksList) || [];
 

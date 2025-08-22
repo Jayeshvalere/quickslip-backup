@@ -1,4 +1,4 @@
-package com.quickslip
+package com.quickslip.valere
 
 import android.os.Build
 import android.os.Bundle

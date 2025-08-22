@@ -60,7 +60,6 @@ const PlayersPlaceBet = memo((props: any) => {
         ErrorToast("Maximum of 10 selections allowed");
       }
     }
-    console.log("newData",newData);
     dispatch(setPicksList(newData));
   };
 
