@@ -25,7 +25,6 @@ export const useLocation = () => {
           latitude: latitude?.toString(),
           longitude: longitude?.toString(),
         }).unwrap();
-        console.log("Location sent successfully:", response);
       } catch (error) {
         console.error("Error sending location:", error);
       }

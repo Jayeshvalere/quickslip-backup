@@ -128,7 +128,6 @@ export const PlayerStats = memo((props: any) => {
   }, [slipList, item, lable_name]);
 
   const ButtonDisable = (type: any) => {
-    console.log("placeBet", childItem?.isDecrease);
     const DisBtn = placeBet ? (checkStat ? false : true) : false;
     switch (type) {
       case "less":

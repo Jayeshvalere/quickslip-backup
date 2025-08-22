@@ -97,12 +97,9 @@ export const ShareText = async (text: any) => {
     const result = await Share.share({ message: text });
     if (result.action === Share.sharedAction) {
       if (result.activityType) {
-        // console.log(`Shared with activity type: ${result.activityType}`);
       } else {
-        // console.log("Text was shared successfully.");
       }
     } else if (result.action === Share.dismissedAction) {
-      // console.log("Share dialog was dismissed.");
     }
   } catch (error: any) {
     ErrorToast("Share Error", error?.message);
