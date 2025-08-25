@@ -9,6 +9,19 @@ import { Fontisto, MaterialCommunityIcons } from "@expo/vector-icons";
 import { PAYMENT_MODE } from "@services/utils";
 import { SelectBank } from "@component/modal/selectBank";
 import { useIsFocused } from "@react-navigation/native";
+
+interface PaymentMethodProps {
+  Method?: (type: string) => void;
+  onBank?: (bank: BankItem) => void;
+  route?: any; // We'll fix route types later
+}
+
+interface BankItem {
+  _id: string;
+  bankName: string;
+  accountNumber: string;
+}
+
 const styles = StyleSheet.create({
   container: { marginTop: hp("2.5%"), gap: hp("1.3%"), marginBottom: hp("3%") },
   imgView: {
@@ -64,7 +77,7 @@ const data = [
   },
 ];
 
-const PaymentMethod = (props: any) => {
+const PaymentMethod = (props: PaymentMethodProps) => {
   const { Method, onBank, route } = props;
   const [modalVisible, setModalVisible] = useState(false);
   const [select, setSelect] = useState(null);

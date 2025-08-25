@@ -1,5 +1,5 @@
 import React from "react";
-import { View, StyleSheet, Image } from "react-native";
+import { View, StyleSheet, Image, ViewStyle } from "react-native";
 import Appcolors from "@services/colors";
 import { Images } from "@services/images";
 import { hp, wp } from "@services/dimension";
@@ -7,7 +7,17 @@ import { BarIndicator } from "react-native-indicators";
 import { MyText } from "@component/text";
 import { Appstyles } from "@services/stylesApp";
 
-export const QSLoader: React.FC<any> = ({ isLoading, RStyle, message }) => {
+interface QSLoaderProps {
+  isLoading?: boolean;
+  RStyle?: ViewStyle;
+  message?: string;
+}
+
+export const QSLoader: React.FC<QSLoaderProps> = ({
+  isLoading,
+  RStyle,
+  message,
+}) => {
   return (
     <View style={RStyle ? RStyle : Appstyles.flexCenter}>
       <Image source={Images.logo} style={Appstyles.LoaderLogo} />

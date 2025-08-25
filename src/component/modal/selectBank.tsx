@@ -8,16 +8,30 @@ import BankList from "@component/bank";
 import { MyText } from "@component/text";
 import { Feather } from "@expo/vector-icons";
 
-export const SelectBank = (props: any) => {
+interface BankItem {
+  _id: string;
+  bankName: string;
+  accountNumber: string;
+}
+
+interface SelectBankProps {
+  visible: boolean;
+  setVisible: (visible: boolean) => void;
+  onSelect?: (item: BankItem) => void;
+  check?: BankItem;
+  setCheck: any;
+}
+
+export const SelectBank = (props: SelectBankProps) => {
   const { visible, setVisible, onSelect, check, setCheck } = props;
   const onClose = () => setVisible(false);
 
-  const selectFunc = (el: any) => {
+  const selectFunc = (el: BankItem) => {
     if (onSelect) onSelect(el);
     onClose();
   };
 
-  const checkFunc = (item: any) => {
+  const checkFunc = (item: BankItem) => {
     setCheck(item);
     selectFunc(item);
   };
@@ -37,7 +51,7 @@ export const SelectBank = (props: any) => {
         </MyText>
         <BankList
           {...props}
-          onSelect={(el: any) => {
+          onSelect={(el: BankItem) => {
             return (
               <Pressable onPress={setCheck ? () => checkFunc(el) : undefined}>
                 <Feather

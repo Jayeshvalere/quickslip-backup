@@ -8,7 +8,17 @@ import { LinearGradient } from "expo-linear-gradient";
 import { hp, wp } from "@services/dimension";
 import { DotIndicator } from "react-native-indicators";
 
-const AlertModal: React.FC<any> = (props) => {
+interface AlertModalProps {
+  modalVisible: boolean;
+  message: string;
+  disabled?: boolean;
+  isLoading?: boolean;
+  cancelButtonAction: () => void;
+  signOutButtonAction: () => void;
+  buttonBtn?: string;
+}
+
+const AlertModal: React.FC<AlertModalProps> = (props) => {
   return (
     <Modal
       backdropColor={"rgba(255,255,255,0.1)"}

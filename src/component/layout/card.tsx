@@ -1,10 +1,19 @@
 import React from "react";
-import { StyleSheet, View } from "react-native";
+import { StyleSheet, View, ViewStyle } from "react-native";
 import colors from "@services/colors";
 import { LinearGradient } from "expo-linear-gradient";
 import { hp, wp } from "@services/dimension";
 
-export const CardLayout = (props: any) => {
+interface CardLayoutProps {
+  children: any;
+  style?: ViewStyle;
+  mainStyle?: ViewStyle;
+  LGcolor?: string[];
+  start?: { x: number; y: number };
+  end?: { x: number; y: number };
+}
+
+export const CardLayout = (props: CardLayoutProps) => {
   const { children, style, mainStyle, LGcolor, start, end } = props;
 
   return (

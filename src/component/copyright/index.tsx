@@ -1,11 +1,15 @@
 import React from "react";
-import { Image, Pressable, StyleSheet, View } from "react-native";
+import { Image, Pressable, StyleSheet, View, ViewStyle } from "react-native";
 import { hp, wp } from "@services/dimension";
 import { Images } from "@services/images";
 import { AnimatView, fade } from "@component/animation";
 import { MyText } from "@component/text";
 
-export const CopyRight = (props: any) => {
+interface CopyRightProps {
+  style?: ViewStyle;
+}
+
+export const CopyRight = (props: CopyRightProps) => {
   return (
     <AnimatView
       animation={fade?.fadeIn}

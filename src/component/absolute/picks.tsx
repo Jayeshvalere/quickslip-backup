@@ -1,5 +1,5 @@
 import React, { useMemo } from "react";
-import { Pressable, StyleSheet, View } from "react-native";
+import { Pressable, StyleSheet, View, ViewStyle } from "react-native";
 import { hp, wp } from "@services/dimension";
 import Appcolors from "@services/colors";
 import { Appstyles } from "@services/stylesApp";
@@ -11,7 +11,20 @@ import { useSelector } from "react-redux";
 import { getPicksList } from "@redux/picks";
 import { ErrorToast } from "@component/toast";
 
-export const PicksAbsolute = (props: any) => {
+interface PicksAbsoluteProps {
+  navigation: any; // We'll fix this later when we do navigation types
+  style?: ViewStyle;
+}
+
+interface PickItem {
+  _id: string;
+  lable_value: string;
+  updated_value: string;
+  type: "less" | "more";
+  matchDateTime: string;
+}
+
+export const PicksAbsolute = (props: PicksAbsoluteProps) => {
   const { navigation, style } = props;
   const slipList = useSelector(getPicksList) || [];
   let picks = slipList.length;
@@ -23,7 +36,7 @@ export const PicksAbsolute = (props: any) => {
   }, [picks]);
 
   const penalty = useMemo(() => {
-    return slipList.reduce((penaltySum: any, item: any) => {
+    return slipList.reduce((penaltySum: number, item: PickItem) => {
       let lableValue = parseFloat(item.lable_value);
       let updatedValue = parseFloat(item.updated_value);
       let lessType = item.type === "less" && updatedValue > lableValue;
@@ -39,7 +52,9 @@ export const PicksAbsolute = (props: any) => {
   }, [baseMultiplier, penalty]);
 
   const uniquePlayerIDs = useMemo(() => {
-    return new Set(slipList.map((el: any) => `${el._id}_${el.matchDateTime}`));
+    return new Set(
+      slipList.map((el: PickItem) => `${el._id}_${el.matchDateTime}`)
+    );
   }, [slipList]);
 
   return (

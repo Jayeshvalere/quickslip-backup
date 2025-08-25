@@ -16,7 +16,13 @@ import { useDispatch } from "react-redux";
 import { clearPickData } from "@redux/picks";
 import { navigating } from "@navigation/navigate";
 
-export const SlipSubmitted = (props: any) => {
+interface SlipSubmittedProps {
+  visible: boolean;
+  setVisible: (visible: boolean) => void;
+  navigation: any; // We'll fix navigation types later
+}
+
+export const SlipSubmitted = (props: SlipSubmittedProps) => {
   const { visible, setVisible, navigation } = props;
   const onClose = () => setVisible(false);
   const insets = useSafeAreaInsets();

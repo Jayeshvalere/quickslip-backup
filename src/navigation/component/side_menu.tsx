@@ -87,18 +87,38 @@ export default function CustomDrawerContent(props: any) {
     });
   };
 
+  // const handleModalAction = async () => {
+  //   setModalVisible(false);
+  //   const payload = { userId: user?._id };
+
+  //   if (modalType === "logout") {
+  //     await logout(payload);
+  //   } else {
+  //     await deleteAccount(payload);
+  //   }
+  //   await Functions._logout();
+  //   navigation.closeDrawer();
+  //   navigating.reset(Route.Login, {});
+  // };
   const handleModalAction = async () => {
     setModalVisible(false);
-    const payload = { userId: user?._id };
+    try {
+      const payload = { userId: user?._id };
 
-    if (modalType === "logout") {
-      await logout(payload);
-    } else {
-      await deleteAccount(payload);
+      if (modalType === "logout") {
+        logout(payload).catch(console.error);
+      } else {
+        deleteAccount(payload).catch(console.error);
+      }
+      await Functions._logout();
+
+      navigation.closeDrawer();
+      navigating.reset(Route.Login, {});
+    } catch (error) {
+      console.error("Logout error:", error);
+      navigation.closeDrawer();
+      navigating.reset(Route.Login, {});
     }
-    await Functions._logout();
-    navigation.closeDrawer();
-    navigating.reset(Route.Login, {});
   };
 
   return (

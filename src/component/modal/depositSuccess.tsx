@@ -10,7 +10,12 @@ import { AnimatView, slide } from "@component/animation";
 import { Route } from "@navigation/screens";
 import { navigating } from "@navigation/navigate";
 
-export const DepositSuccess = (props: any) => {
+interface DepositSuccessProps {
+  visible: boolean;
+  setVisible: (visible: boolean) => void;
+}
+
+export const DepositSuccess = (props: DepositSuccessProps) => {
   const { visible, setVisible } = props;
   const onClose = () => setVisible(false);
 

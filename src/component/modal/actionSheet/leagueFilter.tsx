@@ -18,6 +18,18 @@ import { styles } from "./styles";
 import { getLeagueIds, setLeagueIds } from "@redux/league";
 import { DotIndicator } from "react-native-indicators";
 
+interface LeagueItem {
+  _id: string;
+  leagueName: string;
+}
+
+interface RenderLeagueListProps {
+  item: LeagueItem;
+  index: number;
+  handlePress: (item: LeagueItem) => void;
+  select: string[];
+}
+
 function LeagueFilterSheet() {
   const ccList = useSelector(getCcList) || [];
   const leagueIds = useSelector(getLeagueIds) || [];
@@ -45,7 +57,10 @@ function LeagueFilterSheet() {
     setFilterData(sortedData);
   };
 
-  function sortArrayBySelected(selected: any, data: any) {
+  function sortArrayBySelected(
+    selected: string[],
+    data: LeagueItem[]
+  ): LeagueItem[] {
     const selectedSet = new Set(selected);
     const select = [];
     const unselect = [];
@@ -57,13 +72,13 @@ function LeagueFilterSheet() {
     return [...select, ...unselect];
   }
 
-  const handlePress = (el: any) => {
+  const handlePress = (el: LeagueItem) => {
     let sta = [...select];
     if (sta.includes(el?._id)) setSelect(sta.filter((i: any) => i !== el._id));
     else setSelect([...sta, el?._id]);
   };
 
-  const renderItem = ({ item, index }: any) => {
+  const renderItem = ({ item, index }: { item: LeagueItem; index: number }) => {
     return (
       <RenderLeagueList
         item={item}
@@ -73,22 +88,6 @@ function LeagueFilterSheet() {
       />
     );
   };
-
-  // const searchPlayer = (text: any) => {
-  //   if (typeof text !== "string") {
-  //     setFilterData([]);
-  //     return;
-  //   }
-
-  //   const dta =
-  //     leagueData?.filter((item: any) => {
-  //       const item_data = `${item?.leagueName || ""}`.toUpperCase();
-  //       const text_data = text.toUpperCase();
-  //       return item_data.indexOf(text_data) > -1;
-  //     }) || [];
-
-  //   setFilterData(dta);
-  // };
 
   return (
     <ActionSheet containerStyle={styles.container}>
@@ -167,8 +166,6 @@ function LeagueFilterSheet() {
       <SearchInput
         onChange={setSearch}
         onClear={() => setSearch("")}
-        // onChange={searchPlayer}
-        // onClear={searchPlayer}
         mainStyle={{ marginTop: hp("0.5%") }}
       />
     </ActionSheet>
@@ -177,7 +174,7 @@ function LeagueFilterSheet() {
 
 export default LeagueFilterSheet;
 
-const RenderLeagueList = React.memo((props: any) => {
+const RenderLeagueList = React.memo<RenderLeagueListProps>((props) => {
   const { item, index, handlePress, select } = props;
   return (
     <View key={index}>

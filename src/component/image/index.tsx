@@ -7,7 +7,7 @@ import { Appstyles, LogoStyle } from "@services/stylesApp";
 import { Image } from "expo-image";
 import { Utils } from "@services/utils";
 
-export const LogoText = (props: any) => {
+export const LogoText = () => {
   return (
     <AnimatView
       animation={fade?.fadeIn}
@@ -20,7 +20,13 @@ export const LogoText = (props: any) => {
   );
 };
 
-export const PlayerImage = (props: any) => {
+interface PlayerImageProps {
+  item?: any; // We'll fix this when we do player types
+  onPressImage?: (item: any) => void;
+  image?: string;
+}
+
+export const PlayerImage = (props: PlayerImageProps) => {
   const { item, onPressImage, image } = props;
   return (
     <Pressable onPress={onPressImage ? () => onPressImage(item) : undefined}>

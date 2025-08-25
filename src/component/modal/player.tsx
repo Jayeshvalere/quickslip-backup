@@ -9,7 +9,13 @@ import Modal from "react-native-modal";
 import { useGetPlayerDetailQuery } from "@api/lobby";
 import { QSLoader } from "@component/loader";
 
-export const PlayerStatDetail = (props: any) => {
+interface PlayerStatDetailProps {
+  visible: boolean;
+  setVisible: (visible: boolean) => void;
+  selectData: any;
+}
+
+export const PlayerStatDetail = (props: PlayerStatDetailProps) => {
   const { visible, setVisible, selectData } = props;
   const onClose = () => setVisible(false);
   const { data, isFetching, error } = useGetPlayerDetailQuery(

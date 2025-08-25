@@ -15,7 +15,25 @@ import { MaterialIcons } from "@expo/vector-icons";
 import fontSize from "@services/fontSize";
 import { fonts } from "@services/fontCustom";
 
-export const BackHeader = (props: any) => {
+interface BackHeaderProps {
+  label?: string;
+  label2?: any;
+  goBack?: () => void;
+  navigation: any; // We'll fix navigation types later
+}
+
+interface HeaderProps {
+  navigation: any; // We'll fix navigation types later
+  onSetting?: () => void;
+  onHelp?: () => void;
+  onWallet?: () => void;
+  disabled?: boolean;
+  label?: string;
+  label2?: any;
+  goBack?: () => void;
+}
+
+export const BackHeader = (props: BackHeaderProps) => {
   const { label, label2, goBack, navigation } = props;
   return (
     <>
@@ -40,7 +58,7 @@ export const BackHeader = (props: any) => {
   );
 };
 
-export const Header = (props: any) => {
+export const Header = (props: HeaderProps) => {
   const { navigation, onSetting, onHelp, onWallet, disabled } = props;
   const user = useSelector(getUser);
 

@@ -16,9 +16,21 @@ import { getCcList, setCcList } from "@redux/country";
 import { QSLoader } from "@component/loader";
 import { styles } from "./styles";
 
+interface CountryItem {
+  cc: string;
+  name: string;
+}
+
+interface RenderCountryListProps {
+  item: CountryItem;
+  index: number;
+  handlePress: (item: CountryItem) => void;
+  select: string[];
+}
+
 function CountrySheet() {
   const selectCc = useSelector(getCcList) || [];
-  const [select, setSelect] = useState(selectCc || []);
+  const [select, setSelect] = useState<string[]>(selectCc || []);
 
   const dispatch = useDispatch();
   const [countryData, setCountryData] = useState<any>([]);
@@ -38,7 +50,10 @@ function CountrySheet() {
     setCountryData(sortedData);
   };
 
-  function sortArrayBySelected(selected: any, data: any) {
+  function sortArrayBySelected(
+    selected: string[],
+    data: CountryItem[]
+  ): CountryItem[] {
     const selectedSet = new Set(selected);
     const select = [];
     const unselect = [];
@@ -50,13 +65,19 @@ function CountrySheet() {
     return [...select, ...unselect];
   }
 
-  const handlePress = (el: any) => {
+  const handlePress = (el: CountryItem) => {
     let sta = [...select];
-    if (sta.includes(el?.cc)) setSelect(sta.filter((i: any) => i !== el.cc));
+    if (sta.includes(el?.cc)) setSelect(sta.filter((i: string) => i !== el.cc));
     else setSelect([...sta, el?.cc]);
   };
 
-  const renderItem = ({ item, index }: any) => {
+  const renderItem = ({
+    item,
+    index,
+  }: {
+    item: CountryItem;
+    index: number;
+  }) => {
     return (
       <RenderCountryList
         item={item}
@@ -67,14 +88,14 @@ function CountrySheet() {
     );
   };
 
-  const searchPlayer = (text: any) => {
+  const searchPlayer = (text: string) => {
     if (typeof text !== "string") {
       setCountryData([]);
       return;
     }
 
     const dta =
-      data?.filter((item: any) => {
+      data?.filter((item: CountryItem) => {
         const item_data = `${item?.name || ""}`.toUpperCase();
         const text_data = text.toUpperCase();
         return item_data.indexOf(text_data) > -1;
@@ -138,7 +159,7 @@ function CountrySheet() {
         bounces={false}
         keyboardShouldPersistTaps={"handled"}
         overScrollMode="never"
-        keyExtractor={(item: any, index: number) => item + index}
+        keyExtractor={(item: CountryItem, index: number) => item.cc + index}
         showsVerticalScrollIndicator={false}
         renderItem={renderItem}
         initialNumToRender={10}
@@ -168,7 +189,7 @@ function CountrySheet() {
 
 export default CountrySheet;
 
-const RenderCountryList = React.memo((props: any) => {
+const RenderCountryList = React.memo<RenderCountryListProps>((props) => {
   const { item, index, handlePress, select } = props;
   return (
     <View key={index}>

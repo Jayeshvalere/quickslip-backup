@@ -1,5 +1,12 @@
 import React, { useCallback, useState } from "react";
-import { StyleSheet, View, FlatList, Image, Pressable } from "react-native";
+import {
+  StyleSheet,
+  View,
+  FlatList,
+  Image,
+  Pressable,
+  ViewStyle,
+} from "react-native";
 import Appcolors from "@services/colors";
 import { CardLayout } from "@component/layout/card";
 import { Appstyles } from "@services/stylesApp";
@@ -19,7 +26,22 @@ import { useBankListQuery, useDeletebankMutation } from "@api/bank";
 import { useFocusEffect } from "@react-navigation/native";
 import AlertModal from "@component/modal/alertModal";
 
-const BankList = (props: any) => {
+interface BankListProps {
+  navigation: any; // We'll fix navigation types later
+  onSelect?: (item: BankItem) => React.ReactNode;
+  onPress?: (item: BankItem) => void;
+  onAdd?: () => void;
+  route?: any; // We'll fix route types later
+  mainStyle?: ViewStyle;
+}
+
+interface BankItem {
+  _id: string;
+  bankName: string;
+  accountNumber: string;
+}
+
+const BankList = (props: BankListProps) => {
   const { navigation, onSelect, onPress, onAdd, route, mainStyle } = props;
   const insets = useSafeAreaInsets();
   const marginBottom = Utils.isIOS ? insets.bottom : wp("4%");
@@ -45,7 +67,7 @@ const BankList = (props: any) => {
   }, []);
   useFocusEffect(RefetchData);
 
-  const renderItem = ({ item, index }: any) => {
+  const renderItem = ({ item, index }: { item: BankItem; index: number }) => {
     return (
       <View key={index}>
         <CardLayout
