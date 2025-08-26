@@ -5,9 +5,38 @@ import { FetchArgs, FetchBaseQueryError } from "@reduxjs/toolkit/query";
 import { Functions } from "@services/functions";
 import { getNewToken } from "../getNewToken";
 
-type BaseQuery = BaseQueryFn<string | FetchArgs, unknown, FetchBaseQueryError>;
+// Type definitions
+interface Bank {
+  _id: string;
+  bankName: string;
+  accountNumber: string;
+  accountHolderName: string;
+  IBANCode: string;
+  userId: string;
+  isActive: boolean;
+  createdAt: string;
+  updatedAt: string;
+}
 
-interface addupdateRequest {
+interface BankListResponse {
+  status: string;
+  message: string;
+  data: Bank[];
+}
+
+interface BankDetailsResponse {
+  status: string;
+  message: string;
+  data: Bank;
+}
+
+interface BankMutationResponse {
+  status: string;
+  message: string;
+  data?: any;
+}
+
+interface AddUpdateBankRequest {
   bankName: string;
   accountNumber: string;
   accountHolderName: string;
@@ -15,6 +44,8 @@ interface addupdateRequest {
   userId: string;
   bankId?: string;
 }
+
+type BaseQuery = BaseQueryFn<string | FetchArgs, unknown, FetchBaseQueryError>;
 
 const createBaseQuery = (token?: string) =>
   fetchBaseQuery({
@@ -29,9 +60,9 @@ const createBaseQuery = (token?: string) =>
 
 const baseQuery: BaseQuery = async (args, api, extraOptions) => {
   const token = await Functions._getToken();
-  let result: any = await createBaseQuery(token)(args, api, extraOptions);
+  let result = await createBaseQuery(token)(args, api, extraOptions);
 
-  const errdata = result?.error?.data;
+  const errdata = result?.error?.data as any;
 
   if (errdata?.status == "error" && errdata?.message == "UNAUTH") {
     const newToken = await getNewToken();
@@ -44,13 +75,13 @@ export const bankApicall = createApi({
   reducerPath: "bankApicall",
   baseQuery,
   endpoints: (builder) => ({
-    bankList: builder.query<any, string>({
+    bankList: builder.query<BankListResponse, string>({
       query: (userId) => ApiEndpoint.bankList + userId,
     }),
-    bankDetails: builder.query<any, string>({
+    bankDetails: builder.query<BankDetailsResponse, string>({
       query: (bankId) => ApiEndpoint.getBankDetails + bankId,
     }),
-    addbank: builder.mutation<any, addupdateRequest>({
+    addbank: builder.mutation<BankMutationResponse, AddUpdateBankRequest>({
       query: (data) => ({
         url: ApiEndpoint.addBank,
         method: "POST",
@@ -63,7 +94,7 @@ export const bankApicall = createApi({
         },
       }),
     }),
-    updatebank: builder.mutation<any, addupdateRequest>({
+    updatebank: builder.mutation<BankMutationResponse, AddUpdateBankRequest>({
       query: (data) => ({
         url: ApiEndpoint.updateBank + data.bankId,
         method: "POST",
@@ -76,7 +107,7 @@ export const bankApicall = createApi({
         },
       }),
     }),
-    deletebank: builder.mutation<any, string>({
+    deletebank: builder.mutation<BankMutationResponse, string>({
       query: (bankId) => ({
         url: ApiEndpoint.deleteBank + bankId,
         method: "POST",

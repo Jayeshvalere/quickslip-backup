@@ -7,6 +7,39 @@ import { FetchArgs, FetchBaseQueryError } from "@reduxjs/toolkit/query";
 import { API_BASE_URL } from "@services/apiList";
 import { getNewToken } from "../getNewToken";
 
+// Type definitions based on actual API responses
+interface UserData {
+  _id: string;
+  username: string;
+  email: string;
+  profile_image?: string;
+  status?: string;
+  type?: string;
+  isDeleted?: boolean;
+  isVerified?: boolean;
+  wallet?: number;
+  promoBalance?: number;
+  otp?: number;
+}
+
+interface AuthResponseData {
+  token: string;
+  refreshToken?: string;
+  userData?: UserData;
+}
+
+interface AuthResponse {
+  status: string;
+  message: string;
+  data: AuthResponseData;
+}
+
+interface SimpleResponse {
+  status: string;
+  message: string;
+  data?: any;
+}
+
 interface registerApiRequest {
   username?: string;
   password?: string;
@@ -46,8 +79,8 @@ const createBaseQuery = (token?: string) =>
 const baseQuery: BaseQuery = async (args, api, extraOptions) => {
   const state: any = api.getState();
   const token = state.auth.token;
-  let result: any = await createBaseQuery(token)(args, api, extraOptions);
-  const errdata = result?.error?.data;
+  let result = await createBaseQuery(token)(args, api, extraOptions);
+  const errdata = result?.error?.data as any;
   if (errdata?.status == "error" && errdata?.message == "UNAUTH") {
     const newToken = await getNewToken();
     result = await createBaseQuery(newToken)(args, api, extraOptions);
@@ -59,14 +92,14 @@ export const authApiCall = createApi({
   reducerPath: "authapicall",
   baseQuery,
   endpoints: (builder) => ({
-    logout: builder.mutation<any, { userId: string }>({
+    logout: builder.mutation<SimpleResponse, { userId: string }>({
       query: (data) => ({
         url: ApiEndpoint.logout,
         method: "POST",
         body: { userId: data.userId },
       }),
     }),
-    deleteAccount: builder.mutation<any, { userId: string }>({
+    deleteAccount: builder.mutation<SimpleResponse, { userId: string }>({
       query: (data) => ({
         url: ApiEndpoint.deleteAccount,
         method: "POST",
@@ -74,7 +107,7 @@ export const authApiCall = createApi({
       }),
     }),
 
-    forgotpassword: builder.mutation<any, { email: string }>({
+    forgotpassword: builder.mutation<AuthResponse, { email: string }>({
       query: (data) => ({
         url: ApiEndpoint.forgotPassword,
         method: "POST",
@@ -93,7 +126,10 @@ export const authApiCall = createApi({
       },
     }),
 
-    validateOtpForgotPassword: builder.mutation<any, { otp: string }>({
+    validateOtpForgotPassword: builder.mutation<
+      SimpleResponse,
+      { otp: string }
+    >({
       query: (data) => ({
         url: ApiEndpoint.validateOTP,
         method: "POST",
@@ -101,7 +137,7 @@ export const authApiCall = createApi({
       }),
     }),
 
-    resetpassword: builder.mutation<any, resetPasswordApiRequest>({
+    resetpassword: builder.mutation<SimpleResponse, resetPasswordApiRequest>({
       query: (data) => ({
         url: ApiEndpoint.resetPassword,
         method: "POST",
@@ -112,7 +148,7 @@ export const authApiCall = createApi({
       }),
     }),
 
-    changepassword: builder.mutation<any, changePasswordApiRequest>({
+    changepassword: builder.mutation<SimpleResponse, changePasswordApiRequest>({
       query: (data) => ({
         url: ApiEndpoint.changePassword,
         method: "POST",
@@ -124,7 +160,7 @@ export const authApiCall = createApi({
       }),
     }),
 
-    register: builder.mutation<any, registerApiRequest>({
+    register: builder.mutation<AuthResponse, registerApiRequest>({
       query: (data) => ({
         url: ApiEndpoint.register,
         method: "POST",
@@ -138,7 +174,10 @@ export const authApiCall = createApi({
       }),
     }),
 
-    validateRegisterOtp: builder.mutation<any, { email: string; otp: string }>({
+    validateRegisterOtp: builder.mutation<
+      AuthResponse,
+      { email: string; otp: string }
+    >({
       query: (data) => ({
         url: ApiEndpoint.validateRegistrationOtp,
         method: "POST",
@@ -163,7 +202,7 @@ export const authApiCall = createApi({
       },
     }),
 
-    resendOtpRegister: builder.mutation<any, { email: string }>({
+    resendOtpRegister: builder.mutation<AuthResponse, { email: string }>({
       query: (data) => ({
         url: ApiEndpoint.resendOTP,
         method: "POST",
@@ -171,7 +210,7 @@ export const authApiCall = createApi({
       }),
     }),
 
-    login: builder.mutation<any, loginApiRequest>({
+    login: builder.mutation<AuthResponse, loginApiRequest>({
       query: (data) => ({
         url: ApiEndpoint.login,
         method: "POST",

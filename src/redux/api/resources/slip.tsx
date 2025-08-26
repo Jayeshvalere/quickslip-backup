@@ -5,9 +5,93 @@ import { FetchArgs, FetchBaseQueryError } from "@reduxjs/toolkit/query";
 import { Functions } from "@services/functions";
 import { getNewToken } from "../getNewToken";
 
-type BaseQuery = BaseQueryFn<string | FetchArgs, unknown, FetchBaseQueryError>;
+// Type definitions based on actual API response
+interface SlipDataItem {
+  _id: string;
+  playerName: string;
+  playerRole: string;
+  profileImage: string;
+  sportId: string;
+  teamId: string;
+  teamName: string;
+  teamShortName: string;
+  opponentTeamName: string;
+  opponentTeamShortName: string;
+  matchId: string;
+  matchStatus: string;
+  matchDateTime: string;
+  isActive: boolean;
+  isDeleted: boolean;
+  createdAt: string;
+  updatedAt: string;
+  __v: number;
+  lable_name: string;
+  lable_value: string;
+  isVisible: boolean;
+  isIncrease: boolean;
+  isDecrease: boolean;
+  updated_value: string;
+  type: string;
+}
 
-interface createSlipRequest {
+interface Slip {
+  _id: string;
+  userId: string;
+  slipData: SlipDataItem[];
+  playingType: string;
+  entryAmount: number;
+  winAmount: number;
+  totalPayout: number;
+  numberOfPlayer: number;
+  safe_play_max_number_of_player: number;
+  safe_play_payout: string;
+  wagerValue: string;
+  slipResultStatus: string;
+  isDeleted: boolean;
+  isDraw: boolean;
+  createdAt: string;
+  updatedAt: string;
+  __v: number;
+}
+
+interface SlipListResponse {
+  status: string;
+  message: string;
+  data: Slip[];
+}
+
+interface WagerResponse {
+  status: string;
+  message: string;
+  data: any; // Keep as any since wager response structure might vary
+}
+
+interface SlipMutationResponse {
+  status: string;
+  message: string;
+  data: {
+    userId: string;
+    slipData: SlipDataItem[];
+    playingType: string;
+    entryAmount: number;
+    winAmount: number;
+    totalPayout: number;
+    numberOfPlayer: number;
+    safe_play_max_number_of_player: number;
+    safe_play_payout: string;
+    wagerValue: string;
+    slipResultStatus: string;
+    isSlipEditable: boolean;
+    isDeleted: boolean;
+    isDraw: boolean;
+    _id: string;
+    createdAt: string;
+    updatedAt: string;
+    __v: number;
+  };
+}
+
+interface CreateSlipRequest {
   userId: string;
   slipData: any;
   playingType: string;
@@ -18,7 +102,8 @@ interface createSlipRequest {
   safe_play_payout: string;
   safe_play_max_number_of_player: string;
 }
-interface editSlipRequest {
+
+interface EditSlipRequest {
   id: string;
   userId: string;
   slipData: any;
@@ -31,10 +116,12 @@ interface editSlipRequest {
   safe_play_max_number_of_player: string;
 }
 
-interface wagerRequest {
+interface WagerRequest {
   playerData: any[];
   numberOfPlayer: number;
 }
+
+type BaseQuery = BaseQueryFn<string | FetchArgs, unknown, FetchBaseQueryError>;
 
 const createBaseQuery = (token?: string) =>
   fetchBaseQuery({
@@ -49,9 +136,9 @@ const createBaseQuery = (token?: string) =>
 
 const baseQuery: BaseQuery = async (args, api, extraOptions) => {
   const token = await Functions._getToken();
-  let result: any = await createBaseQuery(token)(args, api, extraOptions);
+  let result = await createBaseQuery(token)(args, api, extraOptions);
 
-  const errdata = result?.error?.data;
+  const errdata = result?.error?.data as any;
 
   if (errdata?.status == "error" && errdata?.message == "UNAUTH") {
     const newToken = await getNewToken();
@@ -65,17 +152,17 @@ export const slipApicall = createApi({
   reducerPath: "slipApicall",
   baseQuery,
   endpoints: (builder) => ({
-    getSlip: builder.query<any, string>({
+    getSlip: builder.query<SlipListResponse, string>({
       query: (userIdSlipStatus) => ApiEndpoint.slipList + userIdSlipStatus,
     }),
-    selectWager: builder.mutation<any, wagerRequest>({
+    selectWager: builder.mutation<WagerResponse, WagerRequest>({
       query: (data) => ({
         url: ApiEndpoint.selectWager + data.numberOfPlayer,
         method: "POST",
         body: { playerData: data.playerData },
       }),
     }),
-    createSlip: builder.mutation<any, createSlipRequest>({
+    createSlip: builder.mutation<SlipMutationResponse, CreateSlipRequest>({
       query: (data) => ({
         url: ApiEndpoint.createSlip,
         method: "POST",
@@ -92,7 +179,7 @@ export const slipApicall = createApi({
         },
       }),
     }),
-    editSlip: builder.mutation<any, editSlipRequest>({
+    editSlip: builder.mutation<SlipMutationResponse, EditSlipRequest>({
       query: (data) => ({
         url: ApiEndpoint.editSlip + data.id,
         method: "POST",

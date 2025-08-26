@@ -9,11 +9,65 @@ import { setUser } from "@redux/authSlice";
 import { ErrorToast } from "@component/toast";
 import { getNewToken } from "../getNewToken";
 
-interface updateProfileRequest {
+// Type definitions based on actual API responses
+interface UserData {
+  _id: string;
+  username: string;
+  email: string;
+  profile_image: string;
+  dob: string;
+  status: string;
+  type: string;
+  isDeleted: boolean;
+  isVerified: boolean;
+  wallet: number;
+  promoBalance: number;
+  paypalEmailId: string;
+  password?: string;
+  winnings?: number;
+  bonus?: number;
+  token?: string;
+  otp?: number;
+  refreshToken?: string;
+  isLoggedIn?: boolean;
+  notificationEnabled?: boolean;
+  promotionEnabled?: boolean;
+  createdAt?: string;
+  updatedAt?: string;
+  __v?: number;
+  referId?: string;
+}
+
+interface GetProfileResponse {
+  status: string;
+  message: string;
+  userData: UserData;
+}
+
+interface CheckUsernameResponse {
+  status: string;
+  message: string;
+}
+
+interface UpdateProfileResponse {
+  status: string;
+  message: string;
+  data: {
+    userData: UserData;
+  };
+}
+
+interface UpdateProfileRequest {
   userId?: string;
   username?: string;
   dob?: string;
   profile_image: string | { name: string; type: string; uri: any } | undefined;
+}
+
+interface ApiState {
+  auth: {
+    token: string;
+  };
 }
 
 type BaseQuery = BaseQueryFn<string | FetchArgs, unknown, FetchBaseQueryError>;
@@ -32,10 +86,10 @@ const createBaseQuery = (token?: string) =>
   });
 
 const baseQuery: BaseQuery = async (args, api, extraOptions) => {
-  const state: any = api.getState();
+  const state: ApiState = api.getState() as ApiState;
   const token = state.auth.token;
-  let result: any = await createBaseQuery(token)(args, api, extraOptions);
-  const errdata = result?.error?.data;
+  let result = await createBaseQuery(token)(args, api, extraOptions);
+  const errdata = result?.error?.data as any;
   if (errdata?.status == "error" && errdata?.message == "UNAUTH") {
     const newToken = await getNewToken();
     result = await createBaseQuery(newToken)(args, api, extraOptions);
@@ -47,14 +101,14 @@ export const ProfileApiCall = createApi({
   reducerPath: "profileapicall",
   baseQuery,
   endpoints: (builder) => ({
-    checkUserName: builder.mutation<any, string>({
+    checkUserName: builder.mutation<CheckUsernameResponse, string>({
       query: (data) => ({
         url: ApiEndpoint.isvalidUsername,
         method: "POST",
         body: { username: data },
       }),
     }),
-    getProfile: builder.query<any, string>({
+    getProfile: builder.query<GetProfileResponse, string>({
       query: (userId) => ApiEndpoint.getUserProfile + userId,
       async onQueryStarted(args, { dispatch, queryFulfilled }) {
         try {
@@ -76,7 +130,10 @@ export const ProfileApiCall = createApi({
         } catch (error) {}
       },
     }),
-    updateProfile: builder.mutation<any, updateProfileRequest>({
+    updateProfile: builder.mutation<
+      UpdateProfileResponse,
+      UpdateProfileRequest
+    >({
       query: (data) => {
         const formData = new FormData();
         // formData.append("userId", data.userId ?? "");

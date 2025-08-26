@@ -5,6 +5,24 @@ import { fetchBaseQuery, BaseQueryFn } from "@reduxjs/toolkit/query/react";
 import { FetchArgs, FetchBaseQueryError } from "@reduxjs/toolkit/query";
 import { getNewToken } from "../getNewToken";
 
+// Type definitions
+interface CMSContent {
+  // The data field contains HTML content as a string
+  data: string;
+}
+
+interface CMSResponse {
+  status: string;
+  message: string;
+  data: CMSContent;
+}
+
+interface ApiState {
+  auth: {
+    token: string;
+  };
+}
+
 type BaseQuery = BaseQueryFn<string | FetchArgs, unknown, FetchBaseQueryError>;
 
 const createBaseQuery = (token?: string) =>
@@ -19,10 +37,10 @@ const createBaseQuery = (token?: string) =>
   });
 
 const baseQuery: BaseQuery = async (args, api, extraOptions) => {
-  const state: any = api.getState();
+  const state: ApiState = api.getState() as ApiState;
   const token = state.auth.token;
-  let result: any = await createBaseQuery(token)(args, api, extraOptions);
-  const errdata = result?.error?.data;
+  let result = await createBaseQuery(token)(args, api, extraOptions);
+  const errdata = result?.error?.data as any;
   if (errdata?.status == "error" && errdata?.message == "UNAUTH") {
     const newToken = await getNewToken();
     result = await createBaseQuery(newToken)(args, api, extraOptions);
@@ -34,16 +52,16 @@ export const cmsApiCall = createApi({
   reducerPath: "cmsApicall",
   baseQuery,
   endpoints: (builder) => ({
-    howToPlay: builder.query<any, void>({
+    howToPlay: builder.query<CMSResponse, void>({
       query: () => ApiEndpoint.howToPlay,
     }),
-    privacyPolicy: builder.query<any, void>({
+    privacyPolicy: builder.query<CMSResponse, void>({
       query: () => ApiEndpoint.privacyPolicy,
     }),
-    termsOfServices: builder.query<any, void>({
+    termsOfServices: builder.query<CMSResponse, void>({
       query: () => ApiEndpoint.termsOfServices,
     }),
-    contactUs: builder.query<any, void>({
+    contactUs: builder.query<CMSResponse, void>({
       query: () => ApiEndpoint.contactUs,
     }),
   }),
