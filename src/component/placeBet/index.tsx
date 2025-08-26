@@ -7,7 +7,14 @@ import { checkExist } from "@services/functions";
 import { ErrorToast } from "@component/toast";
 
 const PlayersPlaceBet = memo((props: any) => {
-  const { contentContainerStyle, data, onPressImage } = props;
+  const {
+    contentContainerStyle,
+    data,
+    onPressImage,
+    onEndReached,
+    onEndReachedThreshold,
+    ListFooterComponent,
+  } = props;
   const { style } = props;
   const slipList = useSelector(getPicksList) || [];
   const dispatch = useDispatch();
@@ -86,12 +93,21 @@ const PlayersPlaceBet = memo((props: any) => {
       overScrollMode="never"
       keyboardShouldPersistTaps={"handled"}
       data={data}
-      keyExtractor={(item: any, index: number) => item + index}
+      keyExtractor={(item: any, index: number) =>
+        item?._id?.toString() || index.toString()
+      }
       showsVerticalScrollIndicator={false}
       renderItem={renderItem}
       initialNumToRender={10}
       contentContainerStyle={contentContainerStyle}
       style={style}
+      onEndReached={onEndReached}
+      onEndReachedThreshold={onEndReachedThreshold}
+      ListFooterComponent={ListFooterComponent}
+      maxToRenderPerBatch={10} // Control batch size
+      windowSize={10} // Reduce window size
+      removeClippedSubviews={true} // Remove off-screen items
+      updateCellsBatchingPeriod={50} // Batch update
     />
   );
 });

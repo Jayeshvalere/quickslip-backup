@@ -38,9 +38,12 @@ export const lobbyApiCall = createApi({
     getSportsLeague: builder.query<any, string>({
       query: (countryParams) => ApiEndpoint.sportsLeagueList + countryParams,
     }),
-    getPlayerList: builder.query<any, string>({
-      query: (leagueID) => ApiEndpoint.playerListByLeagueId + leagueID,
+
+    getPlayerList: builder.query<any, { leagueID: string; page: number; limit: number }>({
+      query: ({ leagueID, page, limit }) =>
+        `${ApiEndpoint.playerListByLeagueId}${leagueID}?page=${page}&limit=${limit}`,
     }),
+
     getPlayerDetail: builder.query<any, string>({
       query: (playerId) => ApiEndpoint.playerDetails + playerId,
     }),
