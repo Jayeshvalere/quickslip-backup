@@ -13,7 +13,6 @@ import { MyText } from "@component/text";
 import { fonts } from "@services/fontCustom";
 import { Route } from "@navigation/screens";
 import moment from "moment-timezone";
-import { BASE_URL } from "@services/apiList";
 import { SLIP_RESULT, MATCH_STATUS, PLAYER_RESULT } from "@services/utils";
 import { abbreviations, Utils } from "@services/utils";
 import { useDispatch } from "react-redux";
@@ -81,7 +80,6 @@ const PlayerList = memo((props: any) => {
   }, [inProgress, isWon, isLoss]);
 
   const name = item?.playerName || "-";
-  // const image = BASE_URL + item?.profileImage;
   const image = item?.profileImage;
   const role = item?.playerRole || "";
   const teamSName = item?.teamShortName || item?.teamName || "";
@@ -163,7 +161,6 @@ export const ActivePastItem = (props: any) => {
   const safePlayPayout = item?.safe_play_payout || "";
   const safePlayMaxPlayer = item?.safe_play_max_number_of_player || "";
   const typeSafe = item?.playingType === "safe_play";
-  // const dateTime = moment(item?.updatedAt).format("M/D/YYYY -  hh:mmA");
   const dateTime = moment(item?.createdAt).format("M/D/YYYY -  hh:mmA");
 
   const fullPlayText = `${numberOfPlayer}/${numberOfPlayer} PAYOUT - $${totalPayout}`;

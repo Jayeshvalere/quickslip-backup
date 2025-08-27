@@ -12,7 +12,6 @@ import { PlayerImage } from "@component/image";
 import { PlayerStats } from "./playerStat";
 import { useSelector } from "react-redux";
 import { getPicksList } from "@redux/picks";
-import { BASE_URL } from "@services/apiList";
 
 export const LeagueItem = memo((props: any) => {
   const { item, index, isFocus, icon } = props;
@@ -43,7 +42,6 @@ export const PlayerItem = memo((props: any) => {
   const { item, index } = props;
   const slipList = useSelector(getPicksList) || [];
   const name = item?.playerName || "-";
-  // const image = BASE_URL + item?.profileImage;
   const image = item?.profileImage;
   const role = item?.playerRole || "";
   const teamSName = item?.teamShortName || item?.teamName || "";

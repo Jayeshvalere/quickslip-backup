@@ -136,7 +136,6 @@ export const ProfileApiCall = createApi({
     >({
       query: (data) => {
         const formData = new FormData();
-        // formData.append("userId", data.userId ?? "");
         formData.append("username", data.username ?? "");
         formData.append("dob", data.dob ?? "");
         formData.append("profile_image", data.profile_image as any);

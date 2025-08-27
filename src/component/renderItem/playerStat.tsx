@@ -145,7 +145,6 @@ export const PlayerStats = memo((props: any) => {
       style={[styles.playrstatgd, { borderColor }]}
     >
       <View
-        // style={{ opacity: childItem?.isVisible ? 1 : 0.5, gap: wp("2%") }}
         style={{ gap: wp("2%"), opacity: !placeBet ? 1 : checkStat ? 1 : 0.5 }}
       >
         <Tooltip
@@ -244,7 +243,6 @@ export const PlayerStats = memo((props: any) => {
 
       <View style={Appstyles.flexDirectionRowSpaceBt}>
         <Pressable
-          // disabled={!childItem?.isVisible || !childItem?.isDecrease}
           disabled={ButtonDisable("less")}
           onPress={onBetPress ? () => onBetPress(childItem, "less") : undefined}
         >
@@ -254,7 +252,6 @@ export const PlayerStats = memo((props: any) => {
               styles.arrowcont,
               {
                 borderColor: borderLessColor,
-                // opacity: childItem?.isDecrease ? 1 : 0.5,
                 opacity: !childItem?.isDecrease
                   ? 0.5
                   : placeBet && borderLessColor == colors.white
@@ -279,7 +276,6 @@ export const PlayerStats = memo((props: any) => {
           </LinearGradient>
         </Pressable>
         <Pressable
-          // disabled={!childItem?.isVisible || !childItem?.isIncrease}
           disabled={ButtonDisable("more")}
           onPress={onBetPress ? () => onBetPress(childItem, "more") : undefined}
           style={styles.arrowcont}

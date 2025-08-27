@@ -106,10 +106,6 @@ const DepositScreen = (props: any) => {
       ErrorToast("Amount must be more than zero");
       return;
     }
-    // if (!method) {
-    //   ErrorToast("Please select payment method");
-    //   return;
-    // }
 
     depositWithdraw(payload).then((res: any) => {
       if (res?.data) {
@@ -121,10 +117,6 @@ const DepositScreen = (props: any) => {
               promoCode: payload?.promoCode,
               screenName: route?.name,
             });
-            // navigation.navigate(Route.PaymentScreen, {
-            //   url: res?.data?.approvalUrl,
-            //   screenName: route?.name,
-            // });
           } else {
             ErrorToast("Paypal response failed");
           }
@@ -142,14 +134,7 @@ const DepositScreen = (props: any) => {
       {...props}
       style={{ marginBottom: Utils.isIOS ? insets.bottom : 10 }}
     >
-      {/* <MyScrollView
-        style={styles.container}
-        contentContainerStyle={{ paddingBottom: hp("5%") }}
-      > */}
       <View style={styles.container}>
-        {/* <MyText style={styles.HTxt}>SELECT PAYMENT METHOD</MyText>
-        <PaymentMethod {...props} Method={setMethod} onBank={setBank} /> */}
-
         <View>
           <MyText style={styles.HTxt}>SELECT DEPOSIT AMOUNT</MyText>
           <DepositAmount

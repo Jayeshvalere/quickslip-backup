@@ -40,26 +40,3 @@ export const navigating = {
     }
   },
 };
-
-// export const navigating = {
-//   async reset(name?: any, params?: any) {
-//     if (await navigationRef?.isReady()) {
-//       navigationRef.current?.dispatch(
-//         CommonActions.reset({
-//           index: 0,
-//           routes: [{ name: name, params: params, }],
-//         })
-//       );
-//     }
-//   },
-//   async navigate(name?: any, params?: any) {
-//     if (await navigationRef?.isReady()) {
-//       navigationRef.current?.dispatch(
-//         CommonActions.navigate({
-//           name: name,
-//           params: params,
-//         })
-//       );
-//     }
-//   },
-// };

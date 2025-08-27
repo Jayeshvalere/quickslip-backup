@@ -14,13 +14,11 @@ import { LinearGradient } from "expo-linear-gradient";
 import { Images } from "@services/images";
 import Tooltip from "react-native-walkthrough-tooltip";
 import { Utils } from "@services/utils";
-import { BASE_URL } from "@services/apiList";
 
 export const SlipPickItem = memo((props: any) => {
   const { item, index, onRemove, onLessMore, onBet } = props;
   const [increDecre, setIncreDecre] = useState(false);
   const name = item?.playerName || "-";
-  // const image = BASE_URL + item?.profileImage;
   const image = item?.profileImage;
   const role = item?.playerRole || "";
   const teamSName = item?.teamShortName || item?.teamName || "";

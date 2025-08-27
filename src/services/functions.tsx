@@ -121,19 +121,6 @@ You both earn $${amount} once they signed up!
 Start sharing, earn cash, and build your winning team today!`;
 };
 
-// const shareFile = async () => {
-//   const fileUri = FileSystem.documentDirectory + 'example.txt';
-
-//   // Create a file
-//   await FileSystem.writeAsStringAsync(fileUri, 'Hello, Expo Sharing!');
-
-//   // Check if sharing is available
-//   if (await Sharing.isAvailableAsync()) {
-//     await Sharing.shareAsync(fileUri);
-//   } else {
-//     alert('Sharing is not available on this platform');
-//   }
-// };
 
 export const htmlCode = (html: any) => {
   return `

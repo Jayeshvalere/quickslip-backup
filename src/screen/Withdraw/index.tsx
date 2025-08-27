@@ -72,21 +72,11 @@ const WithdrawScreen = (props: any) => {
       ErrorToast("Amount must be more than zero");
       return;
     }
-
-    // if (!method) {
-    //   ErrorToast("Please select withdraw method");
-    //   return;
-    // }
-
     depositWithdraw(payload).then((res: any) => {
       if (res?.data) {
         if (res?.data?.status == "success") {
           setAmount("");
           if (res?.data?.approvalUrl) {
-            // navigating.reset(Route.PaymentScreen, {
-            //   url: res?.data?.approvalUrl,
-            //   screenName: route?.name,
-            // });
             navigation.navigate(Route.PaymentScreen, {
               url: res?.data?.approvalUrl,
               screenName: route?.name,
@@ -136,9 +126,6 @@ const WithdrawScreen = (props: any) => {
             numberOfLines={1}
             multiline={true}
           />
-
-          {/* <MyText style={styles.HTxt}>SELECT WITHDRAW METHOD</MyText>
-          <PaymentMethod {...props} Method={setMethod} onBank={setBank} /> */}
 
           <MyButton
             isLoading={isLoading}

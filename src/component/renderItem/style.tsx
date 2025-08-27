@@ -10,7 +10,6 @@ const styles = StyleSheet.create({
     borderRadius: 100,
   },
   matchBtn: {
-    // height: hp("3%"),
     justifyContent: "center",
     alignItems: "center",
     paddingHorizontal: wp("4%"),
@@ -23,7 +22,6 @@ const styles = StyleSheet.create({
     marginRight: wp("2%"),
     padding: wp("1%"),
     borderRadius: 10,
-    // height: hp("10%"),
     gap: wp("2%"),
     width: wp("22.25%"),
     justifyContent: "space-between",

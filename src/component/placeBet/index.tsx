@@ -19,10 +19,6 @@ const PlayersPlaceBet = memo((props: any) => {
   const slipList = useSelector(getPicksList) || [];
   const dispatch = useDispatch();
 
-  const calculateOdds = (updatedValue: any) => {
-    return (1 / (parseFloat(updatedValue) + 1)).toFixed(2);
-  };
-
   const handleInDe = (item: any, stat: any, type: any) => {
     const index = slipList.findIndex((el: any) => checkExist(el, item, stat));
     const isMore = type == "more";
@@ -33,11 +29,6 @@ const PlayersPlaceBet = memo((props: any) => {
         ...newData[index],
         updated_value: `${Math.max(val + (isMore ? 1 : -1), 0)}`,
       };
-      // const updatedOdds = calculateOdds(newData[index].updated_value);
-      // newData[index] = {
-      //   ...newData[index],
-      //   odds: updatedOdds,
-      // };
       dispatch(setPicksList(newData));
     }
   };
@@ -49,11 +40,6 @@ const PlayersPlaceBet = memo((props: any) => {
       if (newData[index]?.type === type) {
         newData.splice(index, 1);
       } else {
-        // newData[index] = {
-        //   ...newData[index],
-        //   updated_value: stat.lable_value,
-        //   type,
-        // };
       }
     } else {
       if (newData.length < 10) {

@@ -63,7 +63,6 @@ const styles = StyleSheet.create({
   container: {
     justifyContent: undefined,
     margin: undefined,
-    // marginTop: Utils.isIOS ? hp("12%") : hp("6.5%"),
   },
   modalContent: {
     backgroundColor: "rgba(0, 0, 0, 0.85)",

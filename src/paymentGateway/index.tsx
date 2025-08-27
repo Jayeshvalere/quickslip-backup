@@ -18,19 +18,6 @@ const PaymentScreen = (props: any) => {
   const promoCode = route?.params?.promoCode || "";
   const user = useSelector(getUser);
 
-  // const _onNavigationStateChange = (webViewState: any) => {
-  //   const succussuri = "success?userId=";
-  //   if ((webViewState?.url).includes(API_BASE_URL)) {
-  //     if (name && (webViewState?.url).includes(succussuri)) {
-  //       refetch();
-  //       navigating.reset(Route.Deposit, { comesBack: true }, Route.DrawerTab);
-  //     } else {
-  //       ErrorToast("Payment Failed");
-  //       navigating.reset(Route.Deposit, {}, Route.DrawerTab);
-  //     }
-  //   }
-  // };
-
   const _onNavigationStateChange = async (webViewState: any) => {
     const succussuri = "/user/success";
     if ((webViewState?.url).includes(API_BASE_URL)) {
