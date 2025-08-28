@@ -89,8 +89,12 @@ export const SearchApiCall = createApi({
   reducerPath: "searchapicall",
   baseQuery,
   endpoints: (builder) => ({
-    search: builder.query<SearchResponse, string>({
-      query: (searchParams) => ApiEndpoint.searchPlayer + searchParams,
+    search: builder.query<
+      any,
+      { searchParams: string; page: number; limit: number; country: string }
+    >({
+      query: ({ searchParams, page, limit, country }) =>
+        `${ApiEndpoint.searchPlayer}${searchParams}&country=${country}&page=${page}&limit=${limit}`,
     }),
   }),
 });

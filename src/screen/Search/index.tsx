@@ -1,4 +1,4 @@
-import React, { useEffect, useMemo, useState } from "react";
+import React, { useEffect, useMemo, useState, useCallback } from "react";
 import { StyleSheet, Text, View } from "react-native";
 import { KeyboardAwareLayout } from "@component/layout";
 import Appcolors from "@services/colors";
@@ -16,6 +16,8 @@ import { QSLoader } from "@component/loader";
 import { PlayerStatDetail } from "@component/modal/player";
 import { getCcList } from "@redux/country";
 
+const LIMIT = 20; // 🔹 how many players per page
+
 const SearchScreen = (props: any) => {
   const [selectedPlayer, setSelectedPlayer] = useState({});
   const [visible, setVisible] = useState(false);
@@ -23,27 +25,53 @@ const SearchScreen = (props: any) => {
   const [search, setSearch] = useState("");
   const [isSearch, setIsSearch] = useState(true);
 
-  const params = useMemo(() => {
-    return search + "&country=" + ccList?.toString();
-  }, [search, ccList]);
-  const { data, isFetching } = useSearchQuery(params);
+  // ✅ pagination states
+  const [page, setPage] = useState(1);
+  const [players, setPlayers] = useState<any[]>([]);
+  const [hasMore, setHasMore] = useState(true);
+
+  // const params = useMemo(() => {
+  //   return search;
+  // }, [search]);
+
+  const { data, isFetching } = useSearchQuery(
+    { searchParams: search, page, limit: LIMIT, country: ccList?.toString() },
+    { skip: !search }
+  );
   const slipList = useSelector(getPicksList) || [];
 
-  const players = useMemo(() => {
-    const dta = data?.data?.players ?? [];
-    return dta.slice(0, 10);
+  // ✅ append new players when page changes
+  useEffect(() => {
+    if (data?.data?.players) {
+      console.log("data", page, data.data.players);
+      if (page === 1) {
+        // setPlayers([]);
+        setPlayers(data.data.players);
+      } else {
+        setPlayers((prev) => [...prev, ...data.data.players]);
+      }
+
+      // if fewer items returned than LIMIT, no more pages
+      if (data.data.players.length < LIMIT) {
+        setHasMore(false);
+      } else {
+        setHasMore(true);
+      }
+    }
   }, [data]);
 
-  // const players = useMemo(() => {
-  //   const dta = data?.data?.players ?? [];
-  //   const players = dta.slice(0, 10);
-  //   return players
-  //     .map((player: any) => ({
-  //       ...player,
-  //       stat: player?.stat?.filter((el: any) => el?.isVisible),
-  //     }))
-  //     .filter((player: any) => player?.stat?.length > 0);
-  // }, [data]);
+  const loadMorePlayers = () => {
+    console.log("loadMorePlayers", isFetching, hasMore);
+    if (!isFetching && hasMore) {
+      setPage((prev) => prev + 1);
+    }
+  };
+
+  // Reset pagination when search changes
+  useEffect(() => {
+    setPage(1);
+    setHasMore(true);
+  }, [search]);
 
   useEffect(() => {
     const unsubscribe = props.navigation.addListener("tabPress", (e: any) => {
@@ -73,6 +101,16 @@ const SearchScreen = (props: any) => {
           setSelectedPlayer(dta);
         }}
         data={players}
+        onEndReached={loadMorePlayers} // ✅ pagination hook
+        onEndReachedThreshold={0.5}
+        contentContainerStyle={{
+          paddingBottom: slipList.length > 0 ? hp("7%") : undefined,
+        }}
+        ListFooterComponent={
+          isFetching && page > 1 ? (
+            <QSLoader RStyle={{ alignSelf: "center" }} isLoading />
+          ) : null
+        }
         style={{ flex: 1, marginVertical: hp("0.5%") }}
       />
 
