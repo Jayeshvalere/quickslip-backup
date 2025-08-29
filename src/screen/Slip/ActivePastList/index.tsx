@@ -8,7 +8,7 @@ import { fonts } from "@services/fontCustom";
 import { SlipList } from "./slipList";
 import { useGetSlipQuery } from "@api/slip";
 import { useSelector } from "react-redux";
-import { getUser } from "@redux/authSlice";
+import { getUser } from "@redux/slices/authSlice";
 import { Appstyles } from "@services/stylesApp";
 import { QSLoader } from "@component/loader";
 import { useIsFocused } from "@react-navigation/native";

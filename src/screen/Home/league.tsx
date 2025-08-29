@@ -5,7 +5,7 @@ import { LeagueItem } from "@component/renderItem/lobby";
 import { MaterialIcons } from "@expo/vector-icons";
 import Appcolors from "@services/colors";
 import { useSelector } from "react-redux";
-import { getLeagueIds } from "@redux/league";
+import { getLeagueIds } from "@redux/slices/league";
 import { Text18 } from "@component/text";
 
 export const LeagueList = (props: any) => {

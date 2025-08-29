@@ -13,7 +13,7 @@ import { useUpdatebankMutation } from "@api/bank";
 import { useFocusEffect } from "@react-navigation/native";
 import { ErrorToast, SuccessToast } from "@component/toast";
 import { useSelector } from "react-redux";
-import { getUser } from "@redux/authSlice";
+import { getUser } from "@redux/slices/authSlice";
 import { QSLoader } from "@component/loader";
 
 const BankAddUpScreen = (props: any) => {

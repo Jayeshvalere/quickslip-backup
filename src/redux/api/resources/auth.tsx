@@ -1,5 +1,5 @@
 import { createApi } from "@reduxjs/toolkit/query/react";
-import { setUser, setToken, setRefreshToken } from "@redux/authSlice";
+import { setUser, setToken, setRefreshToken } from "@redux/slices/authSlice";
 import { Functions } from "@services/functions";
 import ApiEndpoint from "@services/apiList";
 import { fetchBaseQuery, BaseQueryFn } from "@reduxjs/toolkit/query/react";

@@ -2,7 +2,7 @@ import React, { useState, useCallback } from "react";
 import { StyleSheet, View } from "react-native";
 import { hp, wp } from "@services/dimension";
 import { useSelector } from "react-redux";
-import { getToken, getUser } from "@redux/authSlice";
+import { getToken, getUser } from "@redux/slices/authSlice";
 import { fonts } from "@services/fontCustom";
 import fontSize from "@services/fontSize";
 import colors from "@services/colors";

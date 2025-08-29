@@ -2,7 +2,7 @@ import React, { memo } from "react";
 import { FlatList, View } from "react-native";
 import { PlayerItem } from "@component/renderItem/lobby";
 import { useDispatch, useSelector } from "react-redux";
-import { getPicksList, setPicksList } from "@redux/picks";
+import { getPicksList, setPicksList } from "@redux/slices/picks";
 import { checkExist } from "@services/functions";
 import { ErrorToast } from "@component/toast";
 

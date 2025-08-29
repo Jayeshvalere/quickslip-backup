@@ -13,7 +13,7 @@ import { MyButton } from "@component/button";
 import { useDepositWithdrawMutation } from "@api/transaction";
 import { useGetProfileQuery } from "@api/profile";
 import { useSelector } from "react-redux";
-import { getUser } from "@redux/authSlice";
+import { getUser } from "@redux/slices/authSlice";
 import { PAYMENT_TYPE, Utils } from "@services/utils";
 import { ErrorToast, SuccessToast } from "@component/toast";
 import { Route } from "@navigation/screens";

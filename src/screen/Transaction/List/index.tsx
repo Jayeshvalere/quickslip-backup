@@ -11,7 +11,7 @@ import { FontAwesome6 } from "@expo/vector-icons";
 import { Route } from "@navigation/screens";
 import { MyText } from "@component/text";
 import { useSelector } from "react-redux";
-import { getUser } from "@redux/authSlice";
+import { getUser } from "@redux/slices/authSlice";
 import { useFocusEffect } from "@react-navigation/native";
 import { useTransactionQuery } from "@api/transaction";
 import moment from "moment-timezone";

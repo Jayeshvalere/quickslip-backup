@@ -12,10 +12,10 @@ import { Appstyles } from "@services/stylesApp";
 import ActionSheet, { SheetManager } from "react-native-actions-sheet";
 import { useDispatch, useSelector } from "react-redux";
 import { QSLoader } from "@component/loader";
-import { getCcList } from "@redux/country";
+import { getCcList } from "@redux/slices/country";
 import { useGetSportsLeagueQuery } from "@api/lobby";
 import { styles } from "./styles";
-import { getLeagueIds, setLeagueIds } from "@redux/league";
+import { getLeagueIds, setLeagueIds } from "@redux/slices/league";
 import { DotIndicator } from "react-native-indicators";
 
 interface LeagueItem {

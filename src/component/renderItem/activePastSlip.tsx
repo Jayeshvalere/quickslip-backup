@@ -16,7 +16,7 @@ import moment from "moment-timezone";
 import { SLIP_RESULT, MATCH_STATUS, PLAYER_RESULT } from "@services/utils";
 import { abbreviations, Utils } from "@services/utils";
 import { useDispatch } from "react-redux";
-import { setEditPickValue, setPicksList } from "@redux/picks";
+import { setEditPickValue, setPicksList } from "@redux/slices/picks";
 
 interface txtType {
   text: string;

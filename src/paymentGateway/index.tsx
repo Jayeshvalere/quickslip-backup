@@ -3,7 +3,7 @@ import { Layout } from "@component/layout";
 import WebView from "react-native-webview";
 import Appcolors from "@services/colors";
 import { useSelector } from "react-redux";
-import { getUser } from "@redux/authSlice";
+import { getUser } from "@redux/slices/authSlice";
 import { navigating } from "@navigation/navigate";
 import { Route } from "@navigation/screens";
 import { ErrorToast } from "@component/toast";

@@ -11,7 +11,7 @@ import Appcolors from "@services/colors";
 import Tooltip from "react-native-walkthrough-tooltip";
 import styles from "./style";
 import { useSelector } from "react-redux";
-import { getPicksList } from "@redux/picks";
+import { getPicksList } from "@redux/slices/picks";
 import { checkExist } from "@services/functions";
 import { Ionicons } from "@expo/vector-icons";
 import { abbreviations, Utils } from "@services/utils";

@@ -4,7 +4,7 @@ import { KeyboardAwareLayout } from "@component/layout";
 import { SlipPickItem } from "@component/renderItem/slipPick";
 import { SelectWager } from "./selectWager";
 import { useDispatch, useSelector } from "react-redux";
-import { clearPickData, getPicksList, setPicksList } from "@redux/picks";
+import { clearPickData, getPicksList, setPicksList } from "@redux/slices/picks";
 import { useIsFocused } from "@react-navigation/native";
 
 const SlipDetailScreen = (props: any) => {

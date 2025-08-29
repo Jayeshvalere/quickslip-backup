@@ -1,9 +1,9 @@
 import { configureStore, combineReducers } from "@reduxjs/toolkit";
-import authReducer from "./authSlice";
+import authReducer from "./slices/authSlice";
 import apiReducer from "./api";
-import pickReducer from "./picks";
-import countryReducer from "./country";
-import leagueReducer from "./league";
+import pickReducer from "./slices/picks";
+import countryReducer from "./slices/country";
+import leagueReducer from "./slices/league";
 import { authApiCall } from "@api/auth";
 import { lobbyApiCall } from "@api/lobby";
 import { promoApicall } from "@api/promo";

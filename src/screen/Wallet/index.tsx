@@ -11,7 +11,7 @@ import WalletHistory from "./history";
 import { Route } from "@navigation/screens";
 import { useWalletHistoryQuery } from "@api/transaction";
 import { useDispatch, useSelector } from "react-redux";
-import { getUser, setUser } from "@redux/authSlice";
+import { getUser, setUser } from "@redux/slices/authSlice";
 import { BarIndicator } from "react-native-indicators";
 import { useFocusEffect } from "@react-navigation/native";
 import { Functions } from "@services/functions";

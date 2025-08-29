@@ -1,5 +1,5 @@
 import { createSlice, PayloadAction } from "@reduxjs/toolkit";
-import { AuthState, RootState } from "./rootState";
+import { AuthState, RootState } from "../rootState";
 
 const initialState: AuthState = {
   token: "",

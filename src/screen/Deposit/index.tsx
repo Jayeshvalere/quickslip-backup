@@ -21,7 +21,7 @@ import { useFocusEffect, useIsFocused } from "@react-navigation/native";
 import { useDepositWithdrawMutation } from "@api/transaction";
 import { PAYMENT_TYPE, Utils } from "@services/utils";
 import { useSelector } from "react-redux";
-import { getUser } from "@redux/authSlice";
+import { getUser } from "@redux/slices/authSlice";
 import { ErrorToast, SuccessToast } from "@component/toast";
 import { useGetProfileQuery } from "@api/profile";
 import { Route } from "@navigation/screens";

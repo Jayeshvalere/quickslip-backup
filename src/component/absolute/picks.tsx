@@ -8,7 +8,7 @@ import { LinearGradient } from "expo-linear-gradient";
 import { MaterialIcons } from "@expo/vector-icons";
 import { Route } from "@navigation/screens";
 import { useSelector } from "react-redux";
-import { getPicksList } from "@redux/picks";
+import { getPicksList } from "@redux/slices/picks";
 import { ErrorToast } from "@component/toast";
 
 interface PicksAbsoluteProps {

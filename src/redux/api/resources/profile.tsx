@@ -5,7 +5,7 @@ import { fetchBaseQuery, BaseQueryFn } from "@reduxjs/toolkit/query/react";
 import { FetchArgs, FetchBaseQueryError } from "@reduxjs/toolkit/query";
 import { navigating } from "@navigation/navigate";
 import { Route } from "@navigation/screens";
-import { setUser } from "@redux/authSlice";
+import { setUser } from "@redux/slices/authSlice";
 import { ErrorToast } from "@component/toast";
 import { getNewToken } from "../getNewToken";
 

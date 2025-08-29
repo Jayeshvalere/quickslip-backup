@@ -8,7 +8,7 @@ import { MyTextInput } from "@component/textInput";
 import { Ionicons } from "@expo/vector-icons";
 import { useVerifyPromoCodeMutation } from "@api/promo";
 import { useSelector } from "react-redux";
-import { getUser } from "@redux/authSlice";
+import { getUser } from "@redux/slices/authSlice";
 import { ErrorToast } from "@component/toast";
 import { MyText } from "@component/text";
 

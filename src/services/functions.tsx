@@ -3,7 +3,7 @@ import NetInfo from "@react-native-community/netinfo";
 import { allClearStorage, storeData, storeDataJson } from "@storage/index";
 import { AsyncKey, getData, getDataJson } from "@storage/index";
 import { STORE } from "@redux/store";
-import { logout } from "@redux/authSlice";
+import { logout } from "@redux/slices/authSlice";
 import { Utils } from "./utils";
 import { ErrorToast } from "@component/toast";
 

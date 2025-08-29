@@ -9,7 +9,7 @@ import { Octicons } from "@expo/vector-icons";
 import { MyTextInput } from "@component/textInput";
 import MyScrollView from "@component/myscroll";
 import { useSelector } from "react-redux";
-import { getUser, setUser } from "@redux/authSlice";
+import { getUser, setUser } from "@redux/slices/authSlice";
 import { LinkText } from "@component/text";
 import DateTimePicker from "@react-native-community/datetimepicker";
 import { Utils } from "@services/utils";

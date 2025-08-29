@@ -8,7 +8,7 @@ import { useFocusEffect } from "@react-navigation/native";
 import { QSLoader } from "@component/loader";
 import { Appstyles } from "@services/stylesApp";
 import { useSelector } from "react-redux";
-import { getUser } from "@redux/authSlice";
+import { getUser } from "@redux/slices/authSlice";
 
 const PromoScreen = (props: any) => {
   const { navigation, route } = props;

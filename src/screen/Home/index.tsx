@@ -8,14 +8,14 @@ import { hp } from "@services/dimension";
 import { QSLoader } from "@component/loader";
 import { PicksAbsolute } from "@component/absolute/picks";
 import { useSelector } from "react-redux";
-import { getPicksList } from "@redux/picks";
-import { getUser } from "@redux/authSlice";
+import { getPicksList } from "@redux/slices/picks";
+import { getUser } from "@redux/slices/authSlice";
 import { useFocusEffect } from "@react-navigation/native";
 import PlayersPlaceBet from "@component/placeBet";
 import { Appstyles } from "@services/stylesApp";
 import { useGetProfileQuery } from "@api/profile";
 import { SheetManager } from "react-native-actions-sheet";
-import { getCcList } from "@redux/country";
+import { getCcList } from "@redux/slices/country";
 
 const LIMIT = 20; // 🔹 how many players per page
 

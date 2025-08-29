@@ -12,7 +12,7 @@ import { fonts } from "@services/fontCustom";
 import { Appstyles } from "@services/stylesApp";
 import ActionSheet, { SheetManager } from "react-native-actions-sheet";
 import { useDispatch, useSelector } from "react-redux";
-import { getCcList, setCcList } from "@redux/country";
+import { getCcList, setCcList } from "@redux/slices/country";
 import { QSLoader } from "@component/loader";
 import { styles } from "./styles";
 

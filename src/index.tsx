@@ -6,7 +6,7 @@ import { AppFonts } from "@services/fontCustom";
 import { Images } from "@services/images";
 import { hp, wp } from "@services/dimension";
 import { useDispatch } from "react-redux";
-import { setRefreshToken, setToken, setUser } from "@redux/authSlice";
+import { setRefreshToken, setToken, setUser } from "@redux/slices/authSlice";
 import { Functions } from "@services/functions";
 import Appcolors from "@services/colors";
 import { Appstyles } from "@services/stylesApp";

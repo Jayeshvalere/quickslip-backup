@@ -13,7 +13,7 @@ import { MyButton } from "@component/button";
 import { AnimatView, flip, slide, zoom } from "@component/animation";
 import { Route } from "@navigation/screens";
 import { useDispatch } from "react-redux";
-import { clearPickData } from "@redux/picks";
+import { clearPickData } from "@redux/slices/picks";
 import { navigating } from "@navigation/navigate";
 
 interface SlipSubmittedProps {

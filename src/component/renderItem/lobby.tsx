@@ -11,7 +11,7 @@ import { PlayerText } from "@component/text/playerText";
 import { PlayerImage } from "@component/image";
 import { PlayerStats } from "./playerStat";
 import { useSelector } from "react-redux";
-import { getPicksList } from "@redux/picks";
+import { getPicksList } from "@redux/slices/picks";
 
 export const LeagueItem = memo((props: any) => {
   const { item, index, isFocus, icon } = props;

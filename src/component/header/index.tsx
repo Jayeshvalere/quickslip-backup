@@ -9,7 +9,7 @@ import { Utils } from "@services/utils";
 import { MyText } from "@component/text";
 import { Route } from "@navigation/screens";
 import { useSelector } from "react-redux";
-import { getUser } from "@redux/authSlice";
+import { getUser } from "@redux/slices/authSlice";
 import { navigating } from "@navigation/navigate";
 import { MaterialIcons } from "@expo/vector-icons";
 import fontSize from "@services/fontSize";

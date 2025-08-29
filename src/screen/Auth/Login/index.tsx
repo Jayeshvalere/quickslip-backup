@@ -13,7 +13,7 @@ import { navigating } from "@navigation/navigate";
 import { useLoginMutation, useResendOtpRegisterMutation } from "@api/auth";
 import { Functions } from "@services/functions";
 import { useDispatch } from "react-redux";
-import { setRefreshToken, setToken, setUser } from "@redux/authSlice";
+import { setRefreshToken, setToken, setUser } from "@redux/slices/authSlice";
 
 const LoginScreen = (props: any) => {
   const { navigation, route } = props;

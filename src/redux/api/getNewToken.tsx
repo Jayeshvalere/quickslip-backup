@@ -3,7 +3,7 @@ import { navigating } from "@navigation/navigate";
 import { Route } from "@navigation/screens";
 import { Utils } from "@services/utils";
 import { STORE } from "@redux/store";
-import { setRefreshToken, setToken } from "@redux/authSlice";
+import { setRefreshToken, setToken } from "@redux/slices/authSlice";
 import ApiEndpoint, { API_BASE_URL } from "@services/apiList";
 
 export const RefreshTokenAPI = async () => {

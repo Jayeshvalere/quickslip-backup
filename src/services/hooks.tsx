@@ -1,5 +1,5 @@
 import { useFetchLocationMutation } from "@api/location";
-import { setCoordinate } from "@redux/country";
+import { setCoordinate } from "@redux/slices/country";
 import * as Location from "expo-location";
 import { useDispatch } from "react-redux";
 

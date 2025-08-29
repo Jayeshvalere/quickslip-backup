@@ -21,7 +21,7 @@ import { Images } from "@services/images";
 import { QSLoader } from "@component/loader";
 import { UIActivityIndicator } from "react-native-indicators";
 import { useSelector } from "react-redux";
-import { getUser } from "@redux/authSlice";
+import { getUser } from "@redux/slices/authSlice";
 import { useBankListQuery, useDeletebankMutation } from "@api/bank";
 import { useFocusEffect } from "@react-navigation/native";
 import AlertModal from "@component/modal/alertModal";
