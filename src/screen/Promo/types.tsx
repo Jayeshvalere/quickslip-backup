@@ -1,14 +1,14 @@
 import React, { memo, useEffect, useRef } from "react";
 import { Pressable, StyleSheet, Text, View } from "react-native";
-import Appcolors from "@services/colors";
+import Appcolors from "@services/constants/colors";
 import { LinearGradient } from "expo-linear-gradient";
-import { hp, wp } from "@services/dimension";
-import { MyText } from "@component/text";
-import { fonts } from "@services/fontCustom";
+import { hp, wp } from "@services/constants/dimension";
+import { MyText } from "@component/common/text";
+import { fonts } from "@services/constants/fontCustom";
 import { Route } from "@navigation/screens";
-import { ShareContent, ShareText } from "@services/functions";
-import { PlayerImage } from "@component/image";
-import { PlayerText } from "@component/text/playerText";
+import { ShareContent, ShareText } from "@services/utils/functions";
+import { PlayerImage } from "@component/common/image";
+import { PlayerText } from "@component/common/text/playerText";
 import { AntDesign, Fontisto } from "@expo/vector-icons";
 
 export const EarnUsType = memo((props: any) => {

@@ -1,12 +1,12 @@
 import { createApi } from "@reduxjs/toolkit/query/react";
-import { Functions } from "@services/functions";
-import ApiEndpoint, { API_BASE_URL } from "@services/apiList";
+import { Functions } from "@services/utils/functions";
+import ApiEndpoint, { API_BASE_URL } from "@services/api/apiList";
 import { fetchBaseQuery, BaseQueryFn } from "@reduxjs/toolkit/query/react";
 import { FetchArgs, FetchBaseQueryError } from "@reduxjs/toolkit/query";
 import { navigating } from "@navigation/navigate";
 import { Route } from "@navigation/screens";
 import { setUser } from "@redux/slices/authSlice";
-import { ErrorToast } from "@component/toast";
+import { ErrorToast } from "@component/common/toast";
 import { getNewToken } from "../getNewToken";
 
 // Type definitions based on actual API responses

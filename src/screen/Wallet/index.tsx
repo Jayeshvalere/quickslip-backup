@@ -1,12 +1,12 @@
 import React, { useCallback, useEffect, useRef } from "react";
 import { FlatList, StyleSheet, Text, View } from "react-native";
-import { Layout } from "@component/layout";
-import Appcolors from "@services/colors";
-import { hp, wp } from "@services/dimension";
-import { MyText } from "@component/text";
-import { fonts } from "@services/fontCustom";
-import { Appstyles } from "@services/stylesApp";
-import { MyButton } from "@component/button";
+import { Layout } from "@component/common/layout";
+import Appcolors from "@services/constants/colors";
+import { hp, wp } from "@services/constants/dimension";
+import { MyText } from "@component/common/text";
+import { fonts } from "@services/constants/fontCustom";
+import { Appstyles } from "@services/constants/stylesApp";
+import { MyButton } from "@component/common/button";
 import WalletHistory from "./history";
 import { Route } from "@navigation/screens";
 import { useWalletHistoryQuery } from "@api/transaction";
@@ -14,7 +14,7 @@ import { useDispatch, useSelector } from "react-redux";
 import { getUser, setUser } from "@redux/slices/authSlice";
 import { BarIndicator } from "react-native-indicators";
 import { useFocusEffect } from "@react-navigation/native";
-import { Functions } from "@services/functions";
+import { Functions } from "@services/utils/functions";
 
 const data = [
   {

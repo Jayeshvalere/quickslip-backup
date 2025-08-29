@@ -1,13 +1,13 @@
 import React from "react";
 import { Image, StyleSheet, Text, View } from "react-native";
-import { AuthLayout } from "@component/layout";
-import { hp, wp } from "@services/dimension";
-import { MyButton } from "@component/button";
+import { AuthLayout } from "@component/common/layout";
+import { hp, wp } from "@services/constants/dimension";
+import { MyButton } from "@component/common/button";
 import { Route } from "@navigation/screens";
-import { AnimatView, fade } from "@component/animation";
+import { AnimatView, fade } from "@component/common/animation";
 import { Images } from "@services/images";
-import Appcolors from "@services/colors";
-import { fonts } from "@services/fontCustom";
+import Appcolors from "@services/constants/colors";
+import { fonts } from "@services/constants/fontCustom";
 
 const WelcomeScreen = (props: any) => {
   const { navigation, route } = props;

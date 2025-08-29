@@ -4,15 +4,15 @@ import { LogBox } from "react-native";
 import { Provider } from "react-redux";
 import { STORE } from "@redux/store";
 import MainApp from "./src";
-import Appcolors from "@services/colors";
+import Appcolors from "@services/constants/colors";
 import { GestureHandlerRootView } from "react-native-gesture-handler";
 import * as Updates from "expo-updates";
 import { LinearGradient } from "expo-linear-gradient";
 import Toast from "react-native-toast-message";
 import NetInfo from "@react-native-community/netinfo";
-import { ErrorToast } from "@component/toast";
+import { ErrorToast } from "@component/common/toast";
 import { SheetProvider } from "react-native-actions-sheet";
-import "@component/modal/actionSheet/sheet";
+import "@component/features/modal/actionSheet/sheet";
 
 LogBox.ignoreLogs(["new NativeEventEmitter"]);
 LogBox.ignoreAllLogs();

@@ -1,15 +1,15 @@
 import React, { useCallback, useState } from "react";
 import { FlatList, StyleSheet, View } from "react-native";
-import { Layout } from "@component/layout";
-import Appcolors from "@services/colors";
-import { CardLayout } from "@component/layout/card";
-import { Appstyles } from "@services/stylesApp";
-import { MyText } from "@component/text";
+import { Layout } from "@component/common/layout";
+import Appcolors from "@services/constants/colors";
+import { CardLayout } from "@component/common/layout/card";
+import { Appstyles } from "@services/constants/stylesApp";
+import { MyText } from "@component/common/text";
 import { useGetNotificationQuery } from "@api/notification";
 import { useFocusEffect } from "@react-navigation/native";
-import { QSLoader } from "@component/loader";
+import { QSLoader } from "@component/common/loader";
 import moment from "moment-timezone";
-import { hp, wp } from "@services/dimension";
+import { hp, wp } from "@services/constants/dimension";
 
 const NotificationScreen = (props: any) => {
   const { refetch, isFetching } = useGetNotificationQuery();

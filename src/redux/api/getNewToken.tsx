@@ -1,10 +1,10 @@
-import { Functions } from "@services/functions";
+import { Functions } from "@services/utils/functions";
 import { navigating } from "@navigation/navigate";
 import { Route } from "@navigation/screens";
-import { Utils } from "@services/utils";
+import { Utils } from "@services/utils/utils";
 import { STORE } from "@redux/store";
 import { setRefreshToken, setToken } from "@redux/slices/authSlice";
-import ApiEndpoint, { API_BASE_URL } from "@services/apiList";
+import ApiEndpoint, { API_BASE_URL } from "@services/api/apiList";
 
 export const RefreshTokenAPI = async () => {
   const refreshToken = await Functions._getRefreshToken();

@@ -1,19 +1,19 @@
 import React, { useEffect, useMemo, useState, useCallback } from "react";
 import { StyleSheet, Text, View } from "react-native";
-import { KeyboardAwareLayout } from "@component/layout";
-import Appcolors from "@services/colors";
+import { KeyboardAwareLayout } from "@component/common/layout";
+import Appcolors from "@services/constants/colors";
 import { useSelector } from "react-redux";
 import { getPicksList } from "@redux/slices/picks";
-import { hp, wp } from "@services/dimension";
-import PlayersPlaceBet from "@component/placeBet";
-import { PicksAbsolute } from "@component/absolute/picks";
-import { MyText } from "@component/text";
-import { SearchInput } from "@component/textInput/search";
+import { hp, wp } from "@services/constants/dimension";
+import PlayersPlaceBet from "@component/features/placeBet";
+import { PicksAbsolute } from "@component/features/absolute/picks";
+import { MyText } from "@component/common/text";
+import { SearchInput } from "@component/common/textInput/search";
 import { useSearchQuery } from "@api/search";
 import { DotIndicator } from "react-native-indicators";
-import { Appstyles } from "@services/stylesApp";
-import { QSLoader } from "@component/loader";
-import { PlayerStatDetail } from "@component/modal/player";
+import { Appstyles } from "@services/constants/stylesApp";
+import { QSLoader } from "@component/common/loader";
+import { PlayerStatDetail } from "@component/features/modal/player";
 import { getCcList } from "@redux/slices/country";
 
 const LIMIT = 20; // 🔹 how many players per page

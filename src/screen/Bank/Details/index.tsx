@@ -1,7 +1,7 @@
 import React from "react";
-import { Layout } from "@component/layout";
+import { Layout } from "@component/common/layout";
 import { Route } from "@navigation/screens";
-import BankList from "@component/bank";
+import BankList from "@component/features/bank";
 
 const BankScreen = (props: any) => {
   const { navigation } = props;

@@ -1,21 +1,21 @@
 import React, { useState, useCallback } from "react";
 import { Pressable, StyleSheet, Text, View, Linking } from "react-native";
-import { Layout } from "@component/layout";
-import Appcolors from "@services/colors";
+import { Layout } from "@component/common/layout";
+import Appcolors from "@services/constants/colors";
 import { LinearGradient } from "expo-linear-gradient";
-import { hp, wp } from "@services/dimension";
-import { MyText } from "@component/text";
-import { fonts } from "@services/fontCustom";
-import { Appstyles } from "@services/stylesApp";
-import { PlayerText } from "@component/text/playerText";
+import { hp, wp } from "@services/constants/dimension";
+import { MyText } from "@component/common/text";
+import { fonts } from "@services/constants/fontCustom";
+import { Appstyles } from "@services/constants/stylesApp";
+import { PlayerText } from "@component/common/text/playerText";
 import { useFocusEffect } from "@react-navigation/native";
-import { QSLoader } from "@component/loader";
+import { QSLoader } from "@component/common/loader";
 import { useTransactionDetailsQuery } from "@api/transaction";
 import moment from "moment-timezone";
 import * as Clipboard from "expo-clipboard";
-import { SuccessToast } from "@component/toast";
+import { SuccessToast } from "@component/common/toast";
 import { Feather } from "@expo/vector-icons";
-import { downloadFile } from "@services/download";
+import { downloadFile } from "@services/utils/download";
 
 const TransactionDetailScreen = (props: any) => {
   const { navigation, route } = props;

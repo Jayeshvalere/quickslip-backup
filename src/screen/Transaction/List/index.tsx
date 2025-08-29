@@ -1,23 +1,23 @@
 import React, { useCallback, useState } from "react";
 import { FlatList, Pressable, StyleSheet, Text, View } from "react-native";
-import { Layout } from "@component/layout";
-import Appcolors from "@services/colors";
-import { SearchInput } from "@component/textInput/search";
-import { hp, wp } from "@services/dimension";
-import { CardLayout } from "@component/layout/card";
-import { Appstyles } from "@services/stylesApp";
-import { PlayerText } from "@component/text/playerText";
+import { Layout } from "@component/common/layout";
+import Appcolors from "@services/constants/colors";
+import { SearchInput } from "@component/common/textInput/search";
+import { hp, wp } from "@services/constants/dimension";
+import { CardLayout } from "@component/common/layout/card";
+import { Appstyles } from "@services/constants/stylesApp";
+import { PlayerText } from "@component/common/text/playerText";
 import { FontAwesome6 } from "@expo/vector-icons";
 import { Route } from "@navigation/screens";
-import { MyText } from "@component/text";
+import { MyText } from "@component/common/text";
 import { useSelector } from "react-redux";
 import { getUser } from "@redux/slices/authSlice";
 import { useFocusEffect } from "@react-navigation/native";
 import { useTransactionQuery } from "@api/transaction";
 import moment from "moment-timezone";
-import { QSLoader } from "@component/loader";
+import { QSLoader } from "@component/common/loader";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
-import { Utils } from "@services/utils";
+import { Utils } from "@services/utils/utils";
 import { UIActivityIndicator } from "react-native-indicators";
 
 const TransactionScreen = (props: any) => {

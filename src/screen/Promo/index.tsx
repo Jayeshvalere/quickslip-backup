@@ -1,12 +1,12 @@
 import React, { useCallback, useState } from "react";
 import { FlatList, StyleSheet, Text, View } from "react-native";
-import { Layout } from "@component/layout";
-import { hp, wp } from "@services/dimension";
+import { Layout } from "@component/common/layout";
+import { hp, wp } from "@services/constants/dimension";
 import { EarnUsType, LightenBet, ReferType } from "./types";
 import { usePromoListQuery } from "@api/promo";
 import { useFocusEffect } from "@react-navigation/native";
-import { QSLoader } from "@component/loader";
-import { Appstyles } from "@services/stylesApp";
+import { QSLoader } from "@component/common/loader";
+import { Appstyles } from "@services/constants/stylesApp";
 import { useSelector } from "react-redux";
 import { getUser } from "@redux/slices/authSlice";
 

@@ -1,12 +1,12 @@
 import React, { memo, useEffect, useRef } from "react";
 import { FlatList, StyleSheet, View } from "react-native";
-import Appcolors from "@services/colors";
-import { hp, wp } from "@services/dimension";
-import { MyText } from "@component/text";
-import { fonts } from "@services/fontCustom";
-import { Appstyles } from "@services/stylesApp";
+import Appcolors from "@services/constants/colors";
+import { hp, wp } from "@services/constants/dimension";
+import { MyText } from "@component/common/text";
+import { fonts } from "@services/constants/fontCustom";
+import { Appstyles } from "@services/constants/stylesApp";
 import moment from "moment-timezone";
-import { PAYMENT_TYPE } from "@services/utils";
+import { PAYMENT_TYPE } from "@services/utils/utils";
 
 const WalletHistory = (props: any) => {
   const { data } = props;

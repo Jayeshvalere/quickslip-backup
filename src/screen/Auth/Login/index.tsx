@@ -1,17 +1,17 @@
 import React, { useEffect } from "react";
 import { StyleSheet, View } from "react-native";
-import { AuthLayout } from "@component/layout";
-import MyScrollView from "@component/myscroll";
-import { hp, wp } from "@services/dimension";
-import { LogoText } from "@component/image";
-import { MyTextInput } from "@component/textInput";
-import { MyButton } from "@component/button";
-import { LinkText } from "@component/text";
+import { AuthLayout } from "@component/common/layout";
+import MyScrollView from "@component/common/myscroll";
+import { hp, wp } from "@services/constants/dimension";
+import { LogoText } from "@component/common/image";
+import { MyTextInput } from "@component/common/textInput";
+import { MyButton } from "@component/common/button";
+import { LinkText } from "@component/common/text";
 import { Route } from "@navigation/screens";
-import { ErrorToast, SuccessToast } from "@component/toast";
+import { ErrorToast, SuccessToast } from "@component/common/toast";
 import { navigating } from "@navigation/navigate";
 import { useLoginMutation, useResendOtpRegisterMutation } from "@api/auth";
-import { Functions } from "@services/functions";
+import { Functions } from "@services/utils/functions";
 import { useDispatch } from "react-redux";
 import { setRefreshToken, setToken, setUser } from "@redux/slices/authSlice";
 

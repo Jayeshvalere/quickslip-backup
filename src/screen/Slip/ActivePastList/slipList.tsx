@@ -1,6 +1,6 @@
 import React from "react";
 import { FlatList, View } from "react-native";
-import { ActivePastItem } from "@component/renderItem/activePastSlip";
+import { ActivePastItem } from "@component/features/renderItem/activePastSlip";
 
 export const SlipList = (props: any) => {
   const { data } = props;

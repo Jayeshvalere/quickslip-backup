@@ -1,11 +1,11 @@
 import React, { useCallback, useState } from "react";
 import { StyleSheet, View } from "react-native";
-import { Layout } from "@component/layout";
+import { Layout } from "@component/common/layout";
 import { useContactUsQuery } from "@api/cms";
 import { useFocusEffect } from "@react-navigation/native";
-import { QSLoader } from "@component/loader";
+import { QSLoader } from "@component/common/loader";
 import WebView from "react-native-webview";
-import { htmlCode } from "@services/functions";
+import { htmlCode } from "@services/utils/functions";
 
 const ContactUsScreen = (props: any) => {
   const { navigation, route } = props;

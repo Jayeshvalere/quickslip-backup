@@ -1,20 +1,20 @@
 import React, { useCallback, useMemo, useState } from "react";
 import { Image, StyleSheet, Text, View } from "react-native";
-import { KeyboardAwareLayout } from "@component/layout";
-import { hp, wp } from "@services/dimension";
-import MyScrollView from "@component/myscroll";
-import { MyTextInput } from "@component/textInput";
-import { MyButton } from "@component/button";
+import { KeyboardAwareLayout } from "@component/common/layout";
+import { hp, wp } from "@services/constants/dimension";
+import MyScrollView from "@component/common/myscroll";
+import { MyTextInput } from "@component/common/textInput";
+import { MyButton } from "@component/common/button";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
-import { Utils } from "@services/utils";
+import { Utils } from "@services/utils/utils";
 import { Images } from "@services/images";
 import { useAddbankMutation, useBankDetailsQuery } from "@api/bank";
 import { useUpdatebankMutation } from "@api/bank";
 import { useFocusEffect } from "@react-navigation/native";
-import { ErrorToast, SuccessToast } from "@component/toast";
+import { ErrorToast, SuccessToast } from "@component/common/toast";
 import { useSelector } from "react-redux";
 import { getUser } from "@redux/slices/authSlice";
-import { QSLoader } from "@component/loader";
+import { QSLoader } from "@component/common/loader";
 
 const BankAddUpScreen = (props: any) => {
   const { navigation, route } = props;

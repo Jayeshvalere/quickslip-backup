@@ -1,14 +1,14 @@
 import React from "react";
-import { Layout } from "@component/layout";
+import { Layout } from "@component/common/layout";
 import WebView from "react-native-webview";
-import Appcolors from "@services/colors";
+import Appcolors from "@services/constants/colors";
 import { useSelector } from "react-redux";
 import { getUser } from "@redux/slices/authSlice";
 import { navigating } from "@navigation/navigate";
 import { Route } from "@navigation/screens";
-import { ErrorToast } from "@component/toast";
-import { API_BASE_URL } from "@services/apiList";
-import { PAYMENT_TYPE } from "@services/utils";
+import { ErrorToast } from "@component/common/toast";
+import { API_BASE_URL } from "@services/api/apiList";
+import { PAYMENT_TYPE } from "@services/utils/utils";
 
 const PaymentScreen = (props: any) => {
   const { navigation, route } = props;

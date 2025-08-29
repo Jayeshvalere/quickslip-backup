@@ -1,5 +1,5 @@
 import { createApi } from "@reduxjs/toolkit/query/react";
-import ApiEndpoint, { API_BASE_URL } from "@services/apiList";
+import ApiEndpoint, { API_BASE_URL } from "@services/api/apiList";
 import { fetchBaseQuery, BaseQueryFn } from "@reduxjs/toolkit/query/react";
 import { FetchArgs, FetchBaseQueryError } from "@reduxjs/toolkit/query";
 import { getNewToken } from "../getNewToken";

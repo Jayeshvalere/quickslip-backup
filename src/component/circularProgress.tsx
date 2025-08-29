@@ -2,11 +2,11 @@ import "react-native-gesture-handler";
 import React, { useMemo } from "react";
 import { AnimatedCircularProgress } from "react-native-circular-progress";
 import { ViewStyle } from "react-native";
-import { MyText } from "./text";
-import { fonts } from "@services/fontCustom";
-import Appcolors from "@services/colors";
-import { wp } from "@services/dimension";
-import { Utils } from "@services/utils";
+import { MyText } from "./common/text";
+import { fonts } from "@services/constants/fontCustom";
+import Appcolors from "@services/constants/colors";
+import { wp } from "@services/constants/dimension";
+import { Utils } from "@services/utils/utils";
 
 interface CircleProgressProps {
   value?: number;

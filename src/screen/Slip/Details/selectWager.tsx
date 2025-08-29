@@ -6,26 +6,26 @@ import React, {
   useState,
 } from "react";
 import { Pressable, StyleSheet, TextInput, View } from "react-native";
-import { hp, wp } from "@services/dimension";
-import Appcolors from "@services/colors";
-import { MyText } from "@component/text";
-import fontSize from "@services/fontSize";
-import { fonts } from "@services/fontCustom";
+import { hp, wp } from "@services/constants/dimension";
+import Appcolors from "@services/constants/colors";
+import { MyText } from "@component/common/text";
+import fontSize from "@services/constants/fontSize";
+import { fonts } from "@services/constants/fontCustom";
 import { LinearGradient } from "expo-linear-gradient";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
-import { Utils } from "@services/utils";
-import MySwitch from "@component/switch";
-import { MyTextInput } from "@component/textInput";
-import { MyButton } from "@component/button";
-import { SlipSubmitted } from "@component/modal/slipSubmitted";
+import { Utils } from "@services/utils/utils";
+import MySwitch from "@component/features/switch";
+import { MyTextInput } from "@component/common/textInput";
+import { MyButton } from "@component/common/button";
+import { SlipSubmitted } from "@component/features/modal/slipSubmitted";
 import { useSelector } from "react-redux";
 import { getEditPickValue, getPicksList } from "@redux/slices/picks";
-import { ErrorToast } from "@component/toast";
+import { ErrorToast } from "@component/common/toast";
 import { useCreateSlipMutation, useEditSlipMutation } from "@api/slip";
 import { useSelectWagerMutation } from "@api/slip";
 import { getUser } from "@redux/slices/authSlice";
 import { useIsFocused } from "@react-navigation/native";
-import { InputStyle } from "@services/stylesApp";
+import { InputStyle } from "@services/constants/stylesApp";
 import NetInfo from "@react-native-community/netinfo";
 
 export const SelectWager = (props: any) => {

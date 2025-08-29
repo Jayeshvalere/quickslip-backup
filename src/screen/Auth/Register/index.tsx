@@ -1,21 +1,21 @@
 import React, { useEffect, useState } from "react";
 import { Pressable, StyleSheet, View } from "react-native";
-import { AuthLayout } from "@component/layout";
-import MyScrollView from "@component/myscroll";
-import { hp, wp } from "@services/dimension";
-import { LogoText } from "@component/image";
-import { MyTextInput } from "@component/textInput";
-import { MyButton } from "@component/button";
-import { LinkText } from "@component/text";
+import { AuthLayout } from "@component/common/layout";
+import MyScrollView from "@component/common/myscroll";
+import { hp, wp } from "@services/constants/dimension";
+import { LogoText } from "@component/common/image";
+import { MyTextInput } from "@component/common/textInput";
+import { MyButton } from "@component/common/button";
+import { LinkText } from "@component/common/text";
 import { Route } from "@navigation/screens";
 import DateTimePicker from "@react-native-community/datetimepicker";
-import Appcolors from "@services/colors";
+import Appcolors from "@services/constants/colors";
 import moment from "moment-timezone";
-import { Utils } from "@services/utils";
+import { Utils } from "@services/utils/utils";
 import { useRegisterMutation } from "@api/auth";
-import { ErrorToast, SuccessToast } from "@component/toast";
-import { Functions } from "@services/functions";
-import { validatePassword } from "@services/passwordValidation";
+import { ErrorToast, SuccessToast } from "@component/common/toast";
+import { Functions } from "@services/utils/functions";
+import { validatePassword } from "@services/utils/passwordValidation";
 
 const RegisterScreen = (props: any) => {
   const { navigation } = props;

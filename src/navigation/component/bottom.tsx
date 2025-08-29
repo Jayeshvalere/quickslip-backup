@@ -2,13 +2,13 @@ import React from "react";
 import { Image, StyleSheet, Text, TouchableOpacity, View } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { Images } from "@services/images";
-import { hp, wp } from "@services/dimension";
-import { Utils } from "@services/utils";
-import colors from "@services/colors";
-import { fonts } from "@services/fontCustom";
-import fontSize from "@services/fontSize";
+import { hp, wp } from "@services/constants/dimension";
+import { Utils } from "@services/utils/utils";
+import colors from "@services/constants/colors";
+import { fonts } from "@services/constants/fontCustom";
+import fontSize from "@services/constants/fontSize";
 import { LinearGradient } from "expo-linear-gradient";
-import { MyText } from "@component/text";
+import { MyText } from "@component/common/text";
 import { Route } from "@navigation/screens";
 
 const itemList: any = {

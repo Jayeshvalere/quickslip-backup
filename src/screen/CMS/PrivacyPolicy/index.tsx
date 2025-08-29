@@ -1,9 +1,9 @@
 import React, { useCallback, useEffect, useRef, useState } from "react";
 import { StyleSheet, Text, View } from "react-native";
-import { Layout } from "@component/layout";
-import { QSLoader } from "@component/loader";
+import { Layout } from "@component/common/layout";
+import { QSLoader } from "@component/common/loader";
 import WebView from "react-native-webview";
-import { htmlCode } from "@services/functions";
+import { htmlCode } from "@services/utils/functions";
 import { usePrivacyPolicyQuery } from "@api/cms";
 import { useFocusEffect } from "@react-navigation/native";
 

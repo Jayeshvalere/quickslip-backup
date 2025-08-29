@@ -1,11 +1,11 @@
 import React, { useCallback, useEffect, useRef, useState } from "react";
 import { StyleSheet, Text, View } from "react-native";
-import { Layout } from "@component/layout";
+import { Layout } from "@component/common/layout";
 import { useTermsOfServicesQuery } from "@api/cms";
 import { useFocusEffect } from "@react-navigation/native";
-import { QSLoader } from "@component/loader";
+import { QSLoader } from "@component/common/loader";
 import WebView from "react-native-webview";
-import { htmlCode } from "@services/functions";
+import { htmlCode } from "@services/utils/functions";
 
 const TermCondScreen = (props: any) => {
   const { navigation, route } = props;

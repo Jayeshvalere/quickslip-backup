@@ -2,9 +2,9 @@ import React from "react";
 import { createDrawerNavigator } from "@react-navigation/drawer";
 import { DrawerNavigationOptions } from "@react-navigation/drawer";
 import CustomDrawerContent from "../component/side_menu";
-import { hp } from "@services/dimension";
+import { hp } from "@services/constants/dimension";
 import { drawerScreens } from "../screens";
-import { Utils } from "@services/utils";
+import { Utils } from "@services/utils/utils";
 
 const Drawer = createDrawerNavigator();
 const screenOptions: DrawerNavigationOptions = {

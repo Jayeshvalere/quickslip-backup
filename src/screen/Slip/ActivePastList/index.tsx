@@ -1,16 +1,16 @@
 import React, { useEffect, useState } from "react";
 import { StyleSheet, View } from "react-native";
-import { Layout } from "@component/layout";
-import colors from "@services/colors";
-import { MyButton } from "@component/button";
-import { hp, wp } from "@services/dimension";
-import { fonts } from "@services/fontCustom";
+import { Layout } from "@component/common/layout";
+import colors from "@services/constants/colors";
+import { MyButton } from "@component/common/button";
+import { hp, wp } from "@services/constants/dimension";
+import { fonts } from "@services/constants/fontCustom";
 import { SlipList } from "./slipList";
 import { useGetSlipQuery } from "@api/slip";
 import { useSelector } from "react-redux";
 import { getUser } from "@redux/slices/authSlice";
-import { Appstyles } from "@services/stylesApp";
-import { QSLoader } from "@component/loader";
+import { Appstyles } from "@services/constants/stylesApp";
+import { QSLoader } from "@component/common/loader";
 import { useIsFocused } from "@react-navigation/native";
 import { useGetProfileQuery } from "@api/profile";
 

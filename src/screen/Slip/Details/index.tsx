@@ -1,7 +1,7 @@
 import React, { useEffect } from "react";
 import { FlatList, StyleSheet, View } from "react-native";
-import { KeyboardAwareLayout } from "@component/layout";
-import { SlipPickItem } from "@component/renderItem/slipPick";
+import { KeyboardAwareLayout } from "@component/common/layout";
+import { SlipPickItem } from "@component/features/renderItem/slipPick";
 import { SelectWager } from "./selectWager";
 import { useDispatch, useSelector } from "react-redux";
 import { clearPickData, getPicksList, setPicksList } from "@redux/slices/picks";

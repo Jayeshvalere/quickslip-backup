@@ -1,10 +1,10 @@
 import React, { useCallback, useState } from "react";
 import { StyleSheet, Text, View } from "react-native";
-import { Layout } from "@component/layout";
+import { Layout } from "@component/common/layout";
 import WebView from "react-native-webview";
-import { htmlCode } from "@services/functions";
+import { htmlCode } from "@services/utils/functions";
 import { useHowToPlayQuery } from "@api/cms";
-import { QSLoader } from "@component/loader";
+import { QSLoader } from "@component/common/loader";
 import { useFocusEffect } from "@react-navigation/native";
 
 const HowToPlayScreen = (props: any) => {

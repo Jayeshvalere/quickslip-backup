@@ -1,18 +1,18 @@
 import React, { useEffect } from "react";
 import { StyleSheet, Text, View } from "react-native";
-import { AuthLayout } from "@component/layout";
-import MyScrollView from "@component/myscroll";
-import { hp, wp } from "@services/dimension";
-import { LogoText } from "@component/image";
-import { MyTextInput } from "@component/textInput";
-import { MyButton } from "@component/button";
+import { AuthLayout } from "@component/common/layout";
+import MyScrollView from "@component/common/myscroll";
+import { hp, wp } from "@services/constants/dimension";
+import { LogoText } from "@component/common/image";
+import { MyTextInput } from "@component/common/textInput";
+import { MyButton } from "@component/common/button";
 import { Route } from "@navigation/screens";
-import Appcolors from "@services/colors";
-import { fonts } from "@services/fontCustom";
-import { ErrorToast, SuccessToast } from "@component/toast";
+import Appcolors from "@services/constants/colors";
+import { fonts } from "@services/constants/fontCustom";
+import { ErrorToast, SuccessToast } from "@component/common/toast";
 import { navigating } from "@navigation/navigate";
 import { useResetpasswordMutation } from "@api/auth";
-import { validatePassword } from "@services/passwordValidation";
+import { validatePassword } from "@services/utils/passwordValidation";
 
 const CreatePasswordScreen = (props: any) => {
   const { navigation, route } = props;

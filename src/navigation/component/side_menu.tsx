@@ -1,17 +1,17 @@
 import React, { useState, useCallback } from "react";
 import { StyleSheet, View } from "react-native";
-import { hp, wp } from "@services/dimension";
+import { hp, wp } from "@services/constants/dimension";
 import { useSelector } from "react-redux";
 import { getToken, getUser } from "@redux/slices/authSlice";
-import { fonts } from "@services/fontCustom";
-import fontSize from "@services/fontSize";
-import colors from "@services/colors";
+import { fonts } from "@services/constants/fontCustom";
+import fontSize from "@services/constants/fontSize";
+import colors from "@services/constants/colors";
 import { LinearGradient } from "expo-linear-gradient";
 import { DrawerContentScrollView, DrawerItem } from "@react-navigation/drawer";
-import { Utils } from "@services/utils";
+import { Utils } from "@services/utils/utils";
 import { Route } from "@navigation/screens";
-import AlertModal from "@component/modal/alertModal";
-import { Functions } from "@services/functions";
+import AlertModal from "@component/features/modal/alertModal";
+import { Functions } from "@services/utils/functions";
 import { navigating } from "@navigation/navigate";
 import { useDeleteAccountMutation, useLogoutMutation } from "@api/auth";
 

@@ -1,16 +1,16 @@
 import React, { useCallback, useEffect, useRef, useState } from "react";
 import { FlatList, StyleSheet, View } from "react-native";
-import Appcolors from "@services/colors";
-import { hp, wp } from "@services/dimension";
-import { fonts } from "@services/fontCustom";
-import { MyButton } from "@component/button";
-import { MyTextInput } from "@component/textInput";
+import Appcolors from "@services/constants/colors";
+import { hp, wp } from "@services/constants/dimension";
+import { fonts } from "@services/constants/fontCustom";
+import { MyButton } from "@component/common/button";
+import { MyTextInput } from "@component/common/textInput";
 import { Ionicons } from "@expo/vector-icons";
 import { useVerifyPromoCodeMutation } from "@api/promo";
 import { useSelector } from "react-redux";
 import { getUser } from "@redux/slices/authSlice";
-import { ErrorToast } from "@component/toast";
-import { MyText } from "@component/text";
+import { ErrorToast } from "@component/common/toast";
+import { MyText } from "@component/common/text";
 
 const DepositAmount = (props: any) => {
   const { promo, setPromo, amount, setAmount, customAmt } = props;

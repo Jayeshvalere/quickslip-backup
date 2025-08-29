@@ -1,12 +1,12 @@
 import React, { useMemo, useState } from "react";
 import { FlatList, View } from "react-native";
-import { hp, wp } from "@services/dimension";
-import { LeagueItem } from "@component/renderItem/lobby";
+import { hp, wp } from "@services/constants/dimension";
+import { LeagueItem } from "@component/features/renderItem/lobby";
 import { MaterialIcons } from "@expo/vector-icons";
-import Appcolors from "@services/colors";
+import Appcolors from "@services/constants/colors";
 import { useSelector } from "react-redux";
 import { getLeagueIds } from "@redux/slices/league";
-import { Text18 } from "@component/text";
+import { Text18 } from "@component/common/text";
 
 export const LeagueList = (props: any) => {
   const { data, onPress, id, initialId } = props;
