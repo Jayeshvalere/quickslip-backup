@@ -1,4 +1,4 @@
-import React, { memo, useMemo } from "react";
+import React, { memo, useMemo, useState, useEffect } from "react";
 import { FlatList, Pressable, StyleSheet, Text, View } from "react-native";
 import { LinearGradient } from "expo-linear-gradient";
 import { MaterialIcons } from "@expo/vector-icons";
@@ -87,7 +87,8 @@ const PlayerList = memo((props: any) => {
     item?.opponentTeamShortName || item?.opponentTeamName || "";
   const startsAt = item?.matchDateTime || "";
   const updated_value = item?.updated_value || "";
-  const lable_value = item?.lable_value || "";
+  // const lable_value = item?.lable_value || "";
+  const lable_value = "0";
   const lable_name = item?.lable_name || "";
   const isLess = item?.type === "less";
 

@@ -35,6 +35,7 @@ export const LeagueList = (props: any) => {
   };
 
   const renderItem = ({ item, index }: any) => {
+    if (item?.leagueName != "MLB") return;
     return (
       <View key={index}>
         <LeagueItem

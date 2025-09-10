@@ -34,14 +34,53 @@ const SlipDetailScreen = (props: any) => {
   };
 
   const handleInDe = (index: any, type: any) => {
-    const isMore = type == "more";
     let newData = [...slipList];
-    let val = parseFloat(newData[index].updated_value);
-    newData[index] = {
-      ...newData[index],
-      updated_value: `${Math.max(val + (isMore ? 1 : -1), 0)}`,
-    };
-    dispatch(setPicksList(newData));
+    let currentValue = newData[index].updated_value;
+
+    let pointsArr = newData[index]?.lable_value
+      ?.slice()
+      .sort((a: any, b: any) => parseFloat(a.points) - parseFloat(b.points));
+    const currentValueIndex = pointsArr.findIndex(
+      (el: any) => el.points === currentValue
+    );
+
+    if (type == "more") {
+      // const nextGreater = newData[index]?.lable_value?.find(
+      //   (el: any) => el?.points > currentValue
+      // );
+      if (currentValueIndex + 1 < pointsArr.length) {
+        const nextGreater = pointsArr[currentValueIndex + 1];
+        
+        if (nextGreater) {
+          newData[index] = {
+            ...newData[index],
+            //updated_value: `${Math.max(val + (isMore ? 1 : -1), 0)}`,
+            updated_value: `${Math.max(nextGreater.points, 0)}`,
+            over: { multiplier: nextGreater?.over?.multiplier },
+            under: { multiplier: nextGreater?.under?.multiplier },
+          };
+          dispatch(setPicksList(newData));
+        }
+      }
+    } else {
+      // const nextSmaller = newData[index]?.lable_value
+      //   ?.slice()
+      //   .reverse()
+      //   .find((el: any) => el.points < currentValue);
+      if (currentValueIndex - 1 >= 0) {
+        const nextSmaller = pointsArr[currentValueIndex - 1];
+        
+        if (nextSmaller) {
+          newData[index] = {
+            ...newData[index],
+            updated_value: `${Math.max(nextSmaller.points, 0)}`,
+            over: { multiplier: nextSmaller?.over?.multiplier },
+            under: { multiplier: nextSmaller?.under?.multiplier },
+          };
+          dispatch(setPicksList(newData));
+        }
+      }
+    }
   };
 
   const handleBet = (index: any, type: any) => {

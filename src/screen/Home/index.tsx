@@ -17,21 +17,20 @@ import { useGetProfileQuery } from "@api/profile";
 import { SheetManager } from "react-native-actions-sheet";
 import { getCcList } from "@redux/country";
 
-const LIMIT = 20; // 🔹 how many players per page
-
 const LobbyScreen = (props: any) => {
   const [visible, setVisible] = useState(false);
+  const [reloading, setReLoad] = useState(false);
+  const [initialLoad, setInitialLoad] = useState(true);
+
   const [selectedPlayer, setSelectedPlayer] = useState({});
   const [leagueId, setLeagueId] = useState("");
-
-  const [page, setPage] = useState(1); // ✅ pagination page
-  const [players, setPlayers] = useState<any[]>([]);
-  const [leagues, setLeagues] = useState<any[]>([]);
-  const [hasMore, setHasMore] = useState(true);
 
   const ccList = useSelector(getCcList) || [];
   const slipList = useSelector(getPicksList) || [];
   const user = useSelector(getUser) || [];
+
+  const [players, setPlayers] = useState([]);
+  const [leagues, setLeagues] = useState([]);
 
   const { refetch: getProfile } = useGetProfileQuery(user?._id);
 
@@ -43,61 +42,98 @@ const LobbyScreen = (props: any) => {
     data,
     isFetching: leagueFetch,
     refetch,
-  } = useGetSportsLeagueQuery(leagueParams);
+    error,
+  } = useGetSportsLeagueQuery(leagueParams, {
+    // skip: ccList.length < 1,
+  });
 
-  const {
-    data: playerData,
-    isFetching,
-    refetch: refetchP,
-  } = useGetPlayerListQuery(
-    { leagueID: leagueId, page, limit: LIMIT },
-    { skip: !leagueId }
-  );
+  const { isFetching, refetch: refetchP } = useGetPlayerListQuery(leagueId, {
+    skip: !leagueId,
+  });
 
-  // ✅ append new players when page changes
-  useEffect(() => {
-    console.log("playerData", playerData);
-    if (playerData?.data) {
-      if (page === 1) {
-        setPlayers(playerData.data);
-      } else {
-        setPlayers((prev) => [...prev, ...playerData.data]);
-      }
-
-      // if fewer items returned than LIMIT, no more pages
-      if (playerData.data.length < LIMIT) {
-        setHasMore(false);
-      } else {
-        setHasMore(true);
-      }
-    }
-  }, [playerData]);
+  // const RefetchData = useCallback(() => {
+  //   // if (ccList?.length > 0) {
+  //   refetch().then(async (res) => {
+  //     setLeagues(res?.data?.data || []);
+  //     if (initialLoad) {
+  //       setLeagueId(res?.data?.data?.[0]?.leagueId);
+  //       setInitialLoad(false);
+  //     }
+  //   });
+  //   if (leagueId) getPlayers();
+  //   getProfile();
+  //   // } else {
+  //   //   SheetManager.show("country-sheet");
+  //   // }
+  // }, [ccList]);
 
   const RefetchData = useCallback(() => {
-    refetch().then((res) => {
+    refetch().then(async (res) => {
       setLeagues(res?.data?.data || []);
-      if (!leagueId && res?.data?.data?.[0]) {
-        setLeagueId(res?.data?.data?.[0]?.leagueId);
+      if (initialLoad) {
+        console.log("initialLoad");
+        const firstLeagueId = res?.data?.data?.[0]?.leagueId;
+        if (firstLeagueId) {
+          setLeagueId(firstLeagueId); // ⬅️ triggers useEffect below
+        }
+        setInitialLoad(false);
+      } else if (leagueId) {
+        console.log("getPlayers");
+        getPlayers(); // ⬅️ only runs when leagueId already exists
       }
     });
-    getProfile();
-  }, [ccList]);
 
-  useFocusEffect(RefetchData);
+    getProfile();
+  }, [leagueId, initialLoad, refetch, getProfile, ccList]);
+
+  useFocusEffect(
+    useCallback(() => {
+      // call once on focus
+      RefetchData();
+
+      // call every 5 minutes
+      const interval = setInterval(() => {
+        RefetchData();
+      }, 5 * 60 * 1000);
+
+      // cleanup
+      return () => clearInterval(interval);
+    }, [RefetchData])
+  );
+
+  const getPlayers = () => {
+    refetchP()
+      .then((res) => setPlayers(res?.data?.data || []))
+      .catch(() => setPlayers([]))
+      .finally(() => setReLoad(false));
+  };
+
+  useEffect(() => {
+    if (leagueId) {
+      getPlayers();
+    }
+  }, [leagueId]);
+
+  // useFocusEffect(RefetchData);
 
   const handleLeaguePress = (leagueID: any) => {
-    console.log("leagueID", leagueID);
-    setPlayers([]);
-    setPage(1);
-    setLeagueId(leagueID);
-  };
-
-  const loadMorePlayers = () => {
-    console.log("loadMorePlayers", isFetching, hasMore);
-    if (!isFetching && hasMore) {
-      setPage((prev) => prev + 1);
+    setReLoad(true);
+    if (leagueID === leagueId) {
+      getPlayers();
+    } else {
+      setPlayers([]);
+      setLeagueId(leagueID);
     }
   };
+
+  // const PlayerData = useMemo(() => {
+  //   return players
+  //     .map((player: any) => ({
+  //       ...player,
+  //       stat: player?.stat?.filter((el: any) => el?.isVisible),
+  //     }))
+  //     .filter((player) => player?.stat?.length > 0);
+  // }, [players]);
 
   return (
     <Layout {...props}>
@@ -120,38 +156,30 @@ const LobbyScreen = (props: any) => {
           setSelectedPlayer(dta);
         }}
         data={players}
-        onEndReached={loadMorePlayers} // ✅ pagination hook
-        onEndReachedThreshold={0.5}
+        // data={PlayerData}
         contentContainerStyle={{
           paddingBottom: slipList.length > 0 ? hp("7%") : undefined,
         }}
-        ListFooterComponent={
-          isFetching && page > 1 ? (
-            <QSLoader RStyle={{ alignSelf: "center" }} isLoading />
-          ) : null
-        }
       />
 
       {leagues.length < 1 || players?.length < 1 ? (
         <View style={Appstyles.loader}>
           <QSLoader
             RStyle={{ alignSelf: "center" }}
-            isLoading={isFetching || leagueFetch}
+            isLoading={isFetching || leagueFetch || reloading}
             message={
               leagues.length < 1
-                ? "No Sport's League found"
+                ? "No  Sport's League found"
                 : "No Players Available"
             }
           />
         </View>
       ) : null}
-
       <PlayerStatDetail
         selectData={selectedPlayer}
         visible={visible}
         setVisible={setVisible}
       />
-
       {slipList.length > 0 ? <PicksAbsolute {...props} /> : null}
     </Layout>
   );

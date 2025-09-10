@@ -24,9 +24,21 @@ export const PlayerStats = memo((props: any) => {
   const [increDecre, setIncreDecre] = useState(false);
   const slipList = useSelector(getPicksList) || [];
 
+  const lable_value_New = useMemo(() => {
+    return childItem?.lable_value?.find((el: any) => el?.isMain);
+  }, [childItem]);
+  const multiplierOver_New = useMemo(() => {
+    return childItem?.lable_value?.find((el: any) => el?.isMain)?.over
+      ?.multiplier;
+  }, [childItem]);
+  const multiplierUnder_New = useMemo(() => {
+    return childItem?.lable_value?.find((el: any) => el?.isMain)?.under
+      ?.multiplier;
+  }, [childItem]);
 
   const lable_name = childItem?.lable_name;
-  const lable_value = childItem?.lable_value;
+  //const lable_value = childItem?.lable_value;
+  const lable_value = lable_value_New?.points;
   const abbreviation = abbreviations?.[lable_name]
     ? abbreviations?.[lable_name]
     : lable_name?.length < 11
@@ -40,6 +52,13 @@ export const PlayerStats = memo((props: any) => {
   const points = useMemo(() => {
     return selectValue?.updated_value ?? lable_value;
   }, [selectValue, lable_value]);
+
+  const multiplierOver = useMemo(() => {
+    return selectValue?.over?.multiplier ?? multiplierOver_New;
+  }, [selectValue, multiplierOver_New]);
+  const multiplierUnder = useMemo(() => {
+    return selectValue?.under?.multiplier ?? multiplierUnder_New;
+  }, [selectValue, multiplierUnder_New]);
 
   const check = parseFloat(points) - parseFloat(lable_value ?? "0");
 
@@ -145,7 +164,7 @@ export const PlayerStats = memo((props: any) => {
       style={[styles.playrstatgd, { borderColor }]}
     >
       <View
-        style={{ gap: wp("2%"), opacity: !placeBet ? 1 : checkStat ? 1 : 0.5 }}
+        style={{ gap: wp("1%"), opacity: !placeBet ? 1 : checkStat ? 1 : 0.5 }}
       >
         <Tooltip
           topAdjustment={Utils.isAndroid ? -(StatusBar.currentHeight || 0) : 0}
@@ -242,74 +261,126 @@ export const PlayerStats = memo((props: any) => {
       </View>
 
       <View style={Appstyles.flexDirectionRowSpaceBt}>
-        <Pressable
-          disabled={ButtonDisable("less")}
-          onPress={onBetPress ? () => onBetPress(childItem, "less") : undefined}
+        <View
+          style={{
+            gap: wp("0.2%"),
+            opacity: !placeBet ? 1 : checkStat ? 1 : 0.5,
+          }}
         >
-          <LinearGradient
-            colors={getIconGdColor("less")}
-            style={[
-              styles.arrowcont,
-              {
-                borderColor: borderLessColor,
-                opacity: !childItem?.isDecrease
-                  ? 0.5
-                  : placeBet && borderLessColor == colors.white
-                  ? 0.5
-                  : 1,
-              },
-            ]}
+          <Pressable
+            disabled={ButtonDisable("more")}
+            onPress={
+              onBetPress ? () => onBetPress(childItem, "more") : undefined
+            }
+            style={styles.arrowcont}
           >
-            {borderLessColor !== colors.red ? (
-              <Image
-                source={Images.arrowbottom}
-                style={{
-                  height: wp("7%"),
-                  width: wp("7%"),
-                  tintColor:
-                    selectValue?.type === "less" ? colors.black : colors.white,
-                }}
-              />
-            ) : (
-              <LottieView autoPlay style={styles.fire} source={Lotties.fire} />
-            )}
-          </LinearGradient>
-        </Pressable>
-        <Pressable
-          disabled={ButtonDisable("more")}
-          onPress={onBetPress ? () => onBetPress(childItem, "more") : undefined}
-          style={styles.arrowcont}
+            <LinearGradient
+              colors={getIconGdColor("more")}
+              style={[
+                styles.arrowcont,
+                {
+                  borderColor: borderMoreColor,
+                  opacity: !childItem?.isIncrease
+                    ? 0.5
+                    : placeBet && borderMoreColor == colors.white
+                    ? 0.5
+                    : 1,
+                },
+              ]}
+            >
+              {borderMoreColor !== colors.red ? (
+                <Image
+                  source={Images.arrowbottom}
+                  style={{
+                    height: wp("6%"),
+                    width: wp("6%"),
+                    tintColor:
+                      selectValue?.type === "more"
+                        ? colors.black
+                        : colors.white,
+                    transform: [{ rotate: "180deg" }],
+                  }}
+                />
+              ) : (
+                <LottieView
+                  autoPlay
+                  style={styles.fire}
+                  source={Lotties.fire}
+                />
+              )}
+            </LinearGradient>
+          </Pressable>
+          <Text18
+            color={colors.white}
+            size={fontSize.xsmall}
+            numberOfLines={1}
+            style={{ maxWidth: wp("16%"), textAlign: "center" }}
+          >
+            {parseFloat(multiplierOver).toFixed(2)}
+            <Text18 color={colors.white} size={fontSize.xxxsmall}>
+              x
+            </Text18>
+          </Text18>
+        </View>
+        <View
+          style={{
+            gap: wp("0.2%"),
+            opacity: !placeBet ? 1 : checkStat ? 1 : 0.5,
+          }}
         >
-          <LinearGradient
-            colors={getIconGdColor("more")}
-            style={[
-              styles.arrowcont,
-              {
-                borderColor: borderMoreColor,
-                opacity: !childItem?.isIncrease
-                  ? 0.5
-                  : placeBet && borderMoreColor == colors.white
-                  ? 0.5
-                  : 1,
-              },
-            ]}
+          <Pressable
+            disabled={ButtonDisable("less")}
+            onPress={
+              onBetPress ? () => onBetPress(childItem, "less") : undefined
+            }
           >
-            {borderMoreColor !== colors.red ? (
-              <Image
-                source={Images.arrowbottom}
-                style={{
-                  height: wp("7%"),
-                  width: wp("7%"),
-                  tintColor:
-                    selectValue?.type === "more" ? colors.black : colors.white,
-                  transform: [{ rotate: "180deg" }],
-                }}
-              />
-            ) : (
-              <LottieView autoPlay style={styles.fire} source={Lotties.fire} />
-            )}
-          </LinearGradient>
-        </Pressable>
+            <LinearGradient
+              colors={getIconGdColor("less")}
+              style={[
+                styles.arrowcont,
+                {
+                  borderColor: borderLessColor,
+                  opacity: !childItem?.isDecrease
+                    ? 0.5
+                    : placeBet && borderLessColor == colors.white
+                    ? 0.5
+                    : 1,
+                },
+              ]}
+            >
+              {borderLessColor !== colors.red ? (
+                <Image
+                  source={Images.arrowbottom}
+                  style={{
+                    height: wp("6%"),
+                    width: wp("6%"),
+                    tintColor:
+                      selectValue?.type === "less"
+                        ? colors.black
+                        : colors.white,
+                  }}
+                />
+              ) : (
+                <LottieView
+                  autoPlay
+                  style={styles.fire}
+                  source={Lotties.fire}
+                />
+              )}
+            </LinearGradient>
+          </Pressable>
+          <Text18
+            color={colors.white}
+            size={fontSize.xsmall}
+            numberOfLines={1}
+            style={{ maxWidth: wp("16%"), textAlign: "center" }}
+          >
+            {parseFloat(multiplierUnder).toFixed(2)}
+            <Text18 color={colors.white} size={fontSize.xxxsmall}>
+              x
+            </Text18>
+          </Text18>
+        </View>
       </View>
     </LinearGradient>
   );

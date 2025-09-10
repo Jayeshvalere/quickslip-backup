@@ -120,12 +120,16 @@ export const lobbyApiCall = createApi({
       query: (countryParams) => ApiEndpoint.sportsLeagueList + countryParams,
     }),
 
-    getPlayerList: builder.query<
-      PlayerListResponse,
-      { leagueID: string; page: number; limit: number }
-    >({
-      query: ({ leagueID, page, limit }) =>
-        `${ApiEndpoint.playerListByLeagueId}${leagueID}?page=${page}&limit=${limit}`,
+    // getPlayerList: builder.query<
+    //   PlayerListResponse,
+    //   { leagueID: string; page: number; limit: number }
+    // >({
+    //   query: ({ leagueID, page, limit }) =>
+    //     `${ApiEndpoint.playerListByLeagueId}${leagueID}?page=${page}&limit=${limit}`,
+    // }),
+
+    getPlayerList: builder.query<any, string>({
+      query: (leagueID) => ApiEndpoint.playerListByLeagueId + leagueID,
     }),
 
     getPlayerDetail: builder.query<PlayerDetailResponse, string>({
