@@ -6,6 +6,7 @@ import { STORE } from "@redux/store";
 import { logout } from "@redux/authSlice";
 import { Utils } from "./utils";
 import { ErrorToast } from "@component/toast";
+import { clearPickData } from "@redux/picks";
 
 export const Functions = {
   imagebody(image: any) {
@@ -47,6 +48,7 @@ export const Functions = {
 
   async _logout() {
     STORE.dispatch(logout());
+    STORE.dispatch(clearPickData());
     await allClearStorage();
   },
 

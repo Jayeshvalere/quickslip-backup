@@ -13,13 +13,14 @@ import NetInfo from "@react-native-community/netinfo";
 import { ErrorToast } from "@component/toast";
 import { SheetProvider } from "react-native-actions-sheet";
 import "@component/modal/actionSheet/sheet";
+import { WagerManager } from "@component/WagerManager";
 
 LogBox.ignoreLogs(["new NativeEventEmitter"]);
 LogBox.ignoreAllLogs();
 
 export default function App() {
-  if(__DEV__) {
-    import("./ReactotronConfig")
+  if (__DEV__) {
+    import("./ReactotronConfig");
   }
   async function onFetchUpdateAsync() {
     try {
@@ -49,6 +50,7 @@ export default function App() {
 
   return (
     <Provider store={STORE}>
+      <WagerManager />
       <LinearGradient colors={Appcolors.bgGd} style={{ flex: 1 }}>
         <GestureHandlerRootView style={{ flex: 1 }}>
           <SheetProvider>

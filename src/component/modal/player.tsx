@@ -20,7 +20,7 @@ export const PlayerStatDetail = (props: PlayerStatDetailProps) => {
   const onClose = () => setVisible(false);
   const { data, isFetching, error } = useGetPlayerDetailQuery(
     // selectData.playerID || ""
-    selectData._id || ""
+    selectData?.playerId || ""
   );
   // const name = selectData?.name || "-";
   const name = selectData?.playerName || "-";
@@ -62,7 +62,9 @@ export const PlayerStatDetail = (props: PlayerStatDetailProps) => {
                 >
                   {key}:
                 </MyText>
-                <MyText style={{ fontFamily: fonts.SemiBold }}>{value}</MyText>
+                <MyText style={{ fontFamily: fonts.SemiBold }}>
+                  {value + ","}
+                </MyText>
               </View>
             );
           })}

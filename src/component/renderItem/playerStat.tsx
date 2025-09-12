@@ -54,10 +54,10 @@ export const PlayerStats = memo((props: any) => {
   }, [selectValue, lable_value]);
 
   const multiplierOver = useMemo(() => {
-    return selectValue?.over?.multiplier ?? multiplierOver_New;
+    return selectValue?.updated_over?.multiplier ?? multiplierOver_New;
   }, [selectValue, multiplierOver_New]);
   const multiplierUnder = useMemo(() => {
-    return selectValue?.under?.multiplier ?? multiplierUnder_New;
+    return selectValue?.updated_under?.multiplier ?? multiplierUnder_New;
   }, [selectValue, multiplierUnder_New]);
 
   const check = parseFloat(points) - parseFloat(lable_value ?? "0");
@@ -217,7 +217,11 @@ export const PlayerStats = memo((props: any) => {
             ]}
           >
             <Pressable
-              onPress={selectValue ? () => setIncreDecre(true) : undefined}
+              onPress={
+                selectValue && selectValue?.lable_value.length > 1
+                  ? () => setIncreDecre(true)
+                  : undefined
+              }
               style={{ flexDirection: "row", justifyContent: "space-between" }}
             >
               {selectValue && !increDecre && (
@@ -225,6 +229,7 @@ export const PlayerStats = memo((props: any) => {
                   <Ionicons
                     name="caret-up"
                     size={12}
+                    opacity={selectValue?.lable_value.length > 1 ? 1 : 0.5}
                     color={
                       gdcolor === colors.transparentgd
                         ? colors.white
@@ -235,6 +240,7 @@ export const PlayerStats = memo((props: any) => {
                   <Ionicons
                     name="caret-down"
                     size={12}
+                    opacity={selectValue?.lable_value.length > 1 ? 1 : 0.5}
                     color={
                       gdcolor === colors.transparentgd
                         ? colors.white

@@ -19,7 +19,12 @@ import { MyTextInput } from "@component/textInput";
 import { MyButton } from "@component/button";
 import { SlipSubmitted } from "@component/modal/slipSubmitted";
 import { useSelector } from "react-redux";
-import { getEditPickValue, getPicksList } from "@redux/picks";
+import {
+  getEditPickValue,
+  getPicksList,
+  getWagerData,
+  getWagerItemsList,
+} from "@redux/picks";
 import { ErrorToast } from "@component/toast";
 import { useCreateSlipMutation, useEditSlipMutation } from "@api/slip";
 import { useSelectWagerMutation } from "@api/slip";
@@ -27,6 +32,7 @@ import { getUser } from "@redux/authSlice";
 import { useIsFocused } from "@react-navigation/native";
 import { InputStyle } from "@services/stylesApp";
 import NetInfo from "@react-native-community/netinfo";
+import { useWagerData } from "@services/hooks";
 
 export const SelectWager = (props: any) => {
   const { navigation, route } = props;
@@ -40,7 +46,9 @@ export const SelectWager = (props: any) => {
   const user = useSelector(getUser) || {};
   const slipList = useSelector(getPicksList) || [];
   const editPickValue = useSelector(getEditPickValue) || {};
-  const [selectWager, { data: wager, error }] = useSelectWagerMutation<any>();
+  // const [selectWager, { data: wager, error }] = useSelectWagerMutation<any>();
+  // const wager = useWagerData();
+  const wager = useSelector(getWagerData);
   const [createSlip, { isLoading }] = useCreateSlipMutation<any>();
   const [editSlip, { isLoading: isEditing }] = useEditSlipMutation<any>();
   const pBottom = Utils.isAndroid ? hp("2%") : insets.bottom;
@@ -50,19 +58,20 @@ export const SelectWager = (props: any) => {
   const fullValue = parseFloat(wager?.data?.full_play || "0");
   const safeValue = parseFloat(wager?.data?.safe_play || "0");
   const isFocus = useIsFocused();
+  const wagerItemsList = useSelector(getWagerItemsList);
 
   const setEditableValue = () => {
     setEntryAmount((editPickValue?.entryAmount ?? 0).toString());
     setSafePlay(editPickValue?.playingType === "safe_play");
   };
   useEffect(() => {
-    getWager();
+    // getWager();
     if (isEdit) {
       setEditableValue();
     } else if (isCreate && entryamount === "0") {
       setEntryAmount("20");
     }
-  }, [isFocus, slipList]);
+  }, [isFocus]);
 
   useEffect(() => {
     const unsubscribe = NetInfo.addEventListener((state: any) => {
@@ -71,24 +80,24 @@ export const SelectWager = (props: any) => {
     return () => unsubscribe();
   }, []);
 
-  const playerData = useMemo(() => {
-    return slipList.map((el: any) => ({
-      _id: el._id,
-      lable_name: el.lable_name,
-      lable_value: el.lable_value,
-      updated_value: el.updated_value,
-      type: el.type,
-    }));
-  }, [slipList]);
+  // const playerData = useMemo(() => {
+  //   return slipList.map((el: any) => ({
+  //     _id: el._id,
+  //     lable_name: el.lable_name,
+  //     lable_value: el.lable_value,
+  //     updated_value: el.updated_value,
+  //     type: el.type,
+  //   }));
+  // }, [slipList]);
 
-  const getWager = useCallback(() => {
-    const payload = { numberOfPlayer: playerData.length, playerData };
-    selectWager(payload);
-  }, [playerData]);
+  // const getWager = useCallback(() => {
+  //   const payload = { numberOfPlayer: playerData.length, playerData };
+  //   selectWager(payload);
+  // }, [playerData]);
 
   const uniquePlayerIDs = useMemo(() => {
-    return new Set(slipList.map((el: any) => el._id));
-  }, [slipList]);
+    return new Set(wagerItemsList.map((el: any) => el._id));
+  }, [wagerItemsList]);
 
   const payout = useMemo(() => {
     const value = parseFloat(entryamount);
@@ -99,22 +108,31 @@ export const SelectWager = (props: any) => {
 
   const payload = useMemo(() => {
     let pwager = wager?.data;
+    console.log("pwager", payout);
     let pyt = parseFloat(payout);
     let safePlayWValue = pwager?.safe_play_wager_value ?? "0";
     let safePlayPayout = (pyt * parseFloat(safePlayWValue)).toString();
     let safePlayMaxPlayer = pwager?.safe_play_max_number_of_player;
     return {
       userId: user?._id,
-      slipData: slipList,
+      slipData: wagerItemsList,
       playingType: safePlay ? "safe_play" : "full_play",
       entryAmount: entryamount,
       totalPayout: payout,
-      numberOfPlayer: slipList.length,
+      numberOfPlayer: wagerItemsList.length,
       wagerValue: (safePlay ? safeValue : fullValue).toString() + "x",
       safe_play_max_number_of_player: safePlay ? safePlayMaxPlayer : "0",
       safe_play_payout: safePlay ? safePlayPayout : "0",
     };
-  }, [wager, entryamount, payout, slipList, safePlay, safeValue, fullValue]);
+  }, [
+    wager,
+    entryamount,
+    payout,
+    wagerItemsList,
+    safePlay,
+    safeValue,
+    fullValue,
+  ]);
 
   const handleSubmit = () => {
     if (!isConnected) {

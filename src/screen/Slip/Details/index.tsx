@@ -4,7 +4,12 @@ import { KeyboardAwareLayout } from "@component/layout";
 import { SlipPickItem } from "@component/renderItem/slipPick";
 import { SelectWager } from "./selectWager";
 import { useDispatch, useSelector } from "react-redux";
-import { clearPickData, getPicksList, setPicksList } from "@redux/picks";
+import {
+  clearPickData,
+  getPicksList,
+  setPicksList,
+  setWagerItemsList,
+} from "@redux/picks";
 import { useIsFocused } from "@react-navigation/native";
 
 const SlipDetailScreen = (props: any) => {
@@ -31,6 +36,7 @@ const SlipDetailScreen = (props: any) => {
     let newData = [...slipList];
     newData.splice(index, 1);
     dispatch(setPicksList(newData));
+    dispatch(setWagerItemsList(newData));
   };
 
   const handleInDe = (index: any, type: any) => {
@@ -56,10 +62,11 @@ const SlipDetailScreen = (props: any) => {
             ...newData[index],
             //updated_value: `${Math.max(val + (isMore ? 1 : -1), 0)}`,
             updated_value: `${Math.max(nextGreater.points, 0)}`,
-            over: { multiplier: nextGreater?.over?.multiplier },
-            under: { multiplier: nextGreater?.under?.multiplier },
+            updated_over: nextGreater?.over,
+            updated_under: nextGreater?.under,
           };
           dispatch(setPicksList(newData));
+          dispatch(setWagerItemsList(newData));
         }
       }
     } else {
@@ -74,10 +81,11 @@ const SlipDetailScreen = (props: any) => {
           newData[index] = {
             ...newData[index],
             updated_value: `${Math.max(nextSmaller.points, 0)}`,
-            over: { multiplier: nextSmaller?.over?.multiplier },
-            under: { multiplier: nextSmaller?.under?.multiplier },
+            updated_over: nextSmaller?.over,
+            updated_under: nextSmaller?.under,
           };
           dispatch(setPicksList(newData));
+          dispatch(setWagerItemsList(newData));
         }
       }
     }
@@ -87,6 +95,7 @@ const SlipDetailScreen = (props: any) => {
     let newData = [...slipList];
     newData[index] = { ...newData[index], type };
     dispatch(setPicksList(newData));
+    dispatch(setWagerItemsList(newData));
   };
 
   const renderItem = ({ item, index }: any) => {
