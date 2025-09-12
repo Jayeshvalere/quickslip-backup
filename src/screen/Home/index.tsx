@@ -71,14 +71,12 @@ const LobbyScreen = (props: any) => {
     refetch().then(async (res) => {
       setLeagues(res?.data?.data || []);
       if (initialLoad) {
-        console.log("initialLoad");
         const firstLeagueId = res?.data?.data?.[0]?.leagueId;
         if (firstLeagueId) {
           setLeagueId(firstLeagueId); // ⬅️ triggers useEffect below
         }
         setInitialLoad(false);
       } else if (leagueId) {
-        console.log("getPlayers");
         getPlayers(); // ⬅️ only runs when leagueId already exists
       }
     });

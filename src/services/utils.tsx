@@ -25,8 +25,8 @@ export const Utils = {
     /^((https?|ftp|smtp):\/\/)?(www.)?[a-z0-9]+(\.[a-z]{2,}){1,3}(#?\/?[a-zA-Z0-9#]+)*\/?(\?[a-zA-Z0-9-_]+=[a-zA-Z0-9-%]+&?)?$/,
   exp_pattern_password:
     /^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[#$@!%&*?])[A-Za-z\d#$@!%&*?]{6,16}$/,
-  stripe_published_key: Config.STRIPE_PUBLISHED_KEY,
-  stripe_secret_key: Config.STRIPE_SECRET_KEY,
+  stripe_published_key: process.env.EXPO_PUBLIC_STRIPE_PUBLISHED_KEY,
+  stripe_secret_key: process.env.EXPO_PUBLIC_STRIPE_SECRET_KEY,
 };
 
 export const abbreviations: any = {

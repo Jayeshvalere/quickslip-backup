@@ -22,9 +22,14 @@ const PaymentScreen = (props: any) => {
     const succussuri = "/user/success";
     if ((webViewState?.url).includes(API_BASE_URL)) {
       if (name && (webViewState?.url).includes(succussuri)) {
-        let verificationUrl =
-          webViewState?.url +
-          `&userId=${user?._id}&amount=${amount}&promoCode=${promoCode}&paymentType=${PAYMENT_TYPE[1]}`;
+        const url = new URL(webViewState?.url);
+        let verificationUrl = webViewState?.url;
+        if (
+          !url.searchParams.has("userId") ||
+          !url.searchParams.has("paymentType")
+        ) {
+          verificationUrl += `&userId=${user?._id}&amount=${amount}&promoCode=${promoCode}&paymentType=${PAYMENT_TYPE[1]}`;
+        }
         navigating.reset(
           Route.Deposit,
           { comesBack: true, verificationUrl },

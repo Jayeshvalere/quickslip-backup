@@ -1,6 +1,6 @@
 import Config from "react-native-config";
 
-export const BASE_URL = Config.DEV;
+export const BASE_URL = process.env.EXPO_PUBLIC_DEV;
 export const API_BASE_URL = BASE_URL + "/user/";
 
 const ApiEndpoint = {

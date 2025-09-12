@@ -44,7 +44,7 @@ if (getRNMinorVersion() >= 75) {
   }
 }
 
-rootProject.name = 'Quickslip'
+rootProject.name = 'QuickslipApp'
 
 dependencyResolutionManagement {
   versionCatalogs {
