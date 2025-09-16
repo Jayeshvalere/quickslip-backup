@@ -3,7 +3,7 @@ import { StyleSheet, Text, View } from "react-native";
 import { KeyboardAwareLayout } from "@component/layout";
 import Appcolors from "@services/colors";
 import { useSelector } from "react-redux";
-import { getPicksList } from "@redux/picks";
+import { getIsSelectWagerLoading, getPicksList } from "@redux/picks";
 import { hp, wp } from "@services/dimension";
 import PlayersPlaceBet from "@component/placeBet";
 import { PicksAbsolute } from "@component/absolute/picks";
@@ -15,6 +15,7 @@ import { Appstyles } from "@services/stylesApp";
 import { QSLoader } from "@component/loader";
 import { PlayerStatDetail } from "@component/modal/player";
 import { getCcList } from "@redux/country";
+import { Loading } from "@services/hooks";
 
 const SearchScreen = (props: any) => {
   const [selectedPlayer, setSelectedPlayer] = useState({});
@@ -36,6 +37,7 @@ const SearchScreen = (props: any) => {
     const dta = data?.data?.players ?? [];
     return dta.slice(0, 10);
   }, [data]);
+  const isSelectWagerLoading = useSelector(getIsSelectWagerLoading);
 
   // const players = useMemo(() => {
   //   const dta = data?.data?.players ?? [];
@@ -78,6 +80,7 @@ const SearchScreen = (props: any) => {
         data={players}
         style={{ flex: 1, marginVertical: hp("0.5%") }}
       />
+      {isSelectWagerLoading ? <Loading visible={isSelectWagerLoading} /> : null}
 
       {players.length < 1 ? (
         <View style={Appstyles.loader}>

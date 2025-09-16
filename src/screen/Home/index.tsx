@@ -8,7 +8,7 @@ import { hp } from "@services/dimension";
 import { QSLoader } from "@component/loader";
 import { PicksAbsolute } from "@component/absolute/picks";
 import { useSelector } from "react-redux";
-import { getPicksList } from "@redux/picks";
+import { getIsSelectWagerLoading, getPicksList } from "@redux/picks";
 import { getUser } from "@redux/authSlice";
 import { useFocusEffect } from "@react-navigation/native";
 import PlayersPlaceBet from "@component/placeBet";
@@ -16,6 +16,7 @@ import { Appstyles } from "@services/stylesApp";
 import { useGetProfileQuery } from "@api/profile";
 import { SheetManager } from "react-native-actions-sheet";
 import { getCcList } from "@redux/country";
+import { Loading } from "@services/hooks";
 
 const LobbyScreen = (props: any) => {
   const [visible, setVisible] = useState(false);
@@ -50,6 +51,8 @@ const LobbyScreen = (props: any) => {
   const { isFetching, refetch: refetchP } = useGetPlayerListQuery(leagueId, {
     skip: !leagueId,
   });
+
+  const isSelectWagerLoading = useSelector(getIsSelectWagerLoading);
 
   // const RefetchData = useCallback(() => {
   //   // if (ccList?.length > 0) {
@@ -159,6 +162,7 @@ const LobbyScreen = (props: any) => {
           paddingBottom: slipList.length > 0 ? hp("7%") : undefined,
         }}
       />
+      {isSelectWagerLoading ? <Loading visible={isSelectWagerLoading} /> : null}
 
       {leagues.length < 1 || players?.length < 1 ? (
         <View style={Appstyles.loader}>

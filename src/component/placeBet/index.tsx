@@ -2,7 +2,7 @@ import React, { memo, useMemo, useRef } from "react";
 import { FlatList, View } from "react-native";
 import { PlayerItem } from "@component/renderItem/lobby";
 import { useDispatch, useSelector } from "react-redux";
-import { getPicksList, setPicksList } from "@redux/picks";
+import { getPicksList, setPicksList, setWagerItemsList } from "@redux/picks";
 import { checkExist } from "@services/functions";
 import { ErrorToast } from "@component/toast";
 import {
@@ -47,10 +47,11 @@ const PlayersPlaceBet = memo((props: any) => {
               ...newData[index],
               //updated_value: `${Math.max(val + (isMore ? 1 : -1), 0)}`,
               updated_value: `${Math.max(nextGreater.points, 0)}`,
-              over: { multiplier: nextGreater?.over?.multiplier },
-              under: { multiplier: nextGreater?.under?.multiplier },
+              updated_over: nextGreater?.over,
+              updated_under: nextGreater?.under,
             };
             dispatch(setPicksList(newData));
+            dispatch(setWagerItemsList(newData));
           }
         }
       }
@@ -67,10 +68,11 @@ const PlayersPlaceBet = memo((props: any) => {
             newData[index] = {
               ...newData[index],
               updated_value: `${Math.max(nextSmaller.points, 0)}`,
-              over: { multiplier: nextSmaller?.over?.multiplier },
-              under: { multiplier: nextSmaller?.under?.multiplier },
+              updated_over: nextSmaller?.over,
+              updated_under: nextSmaller?.under,
             };
             dispatch(setPicksList(newData));
+            dispatch(setWagerItemsList(newData));
           }
         }
       }
@@ -85,10 +87,12 @@ const PlayersPlaceBet = memo((props: any) => {
   const handleBet = (item: any, stat: any, type: any) => {
     const index = slipList.findIndex((el: any) => checkExist(el, item, stat));
     const lable_value_New = stat?.lable_value?.find((el: any) => el?.isMain);
-    const multiplierOver_New = stat?.lable_value?.find((el: any) => el?.isMain)
-      ?.over?.multiplier;
-    const multiplierUnder_New = stat?.lable_value?.find((el: any) => el?.isMain)
-      ?.under?.multiplier;
+    const multiplierOver_New = stat?.lable_value?.find(
+      (el: any) => el?.isMain
+    )?.over;
+    const multiplierUnder_New = stat?.lable_value?.find(
+      (el: any) => el?.isMain
+    )?.under;
     let newData = [...slipList];
     if (index !== -1) {
       if (newData[index]?.type === type) {
@@ -103,14 +107,15 @@ const PlayersPlaceBet = memo((props: any) => {
           //updated_value: stat.lable_value,
           updated_value: lable_value_New?.points,
           type,
-          over: { multiplier: multiplierOver_New },
-          under: { multiplier: multiplierUnder_New },
+          updated_over: multiplierOver_New,
+          updated_under: multiplierUnder_New,
         });
       } else {
         ErrorToast("Maximum of 10 selections allowed");
       }
     }
     dispatch(setPicksList(newData));
+    dispatch(setWagerItemsList(newData));
   };
 
   const onPress = (item: any) => onPressImage(item);
@@ -173,8 +178,11 @@ const PlayersPlaceBet = memo((props: any) => {
       data={data}
       renderItem={renderItem}
       showsVerticalScrollIndicator={false}
+      // keyExtractor={(item: any, index: number) =>
+      //   `${item?._id || "no-id"}_${index}`
+      // }
       keyExtractor={(item: any, index: number) =>
-        item?._id?.toString() ?? index.toString()
+        item?._id?.toString() ?? `no-id-${index}`
       }
       recycleItems={true}
       contentContainerStyle={contentContainerStyle}

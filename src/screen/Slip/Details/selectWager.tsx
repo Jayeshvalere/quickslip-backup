@@ -19,7 +19,12 @@ import { MyTextInput } from "@component/textInput";
 import { MyButton } from "@component/button";
 import { SlipSubmitted } from "@component/modal/slipSubmitted";
 import { useSelector } from "react-redux";
-import { getEditPickValue, getPicksList } from "@redux/picks";
+import {
+  getEditPickValue,
+  getIsSelectWagerLoading,
+  getPicksList,
+  getWagerData,
+} from "@redux/picks";
 import { ErrorToast } from "@component/toast";
 import { useCreateSlipMutation, useEditSlipMutation } from "@api/slip";
 import { useSelectWagerMutation } from "@api/slip";
@@ -27,6 +32,7 @@ import { getUser } from "@redux/authSlice";
 import { useIsFocused } from "@react-navigation/native";
 import { InputStyle } from "@services/stylesApp";
 import NetInfo from "@react-native-community/netinfo";
+import { DotIndicator } from "react-native-indicators";
 
 export const SelectWager = (props: any) => {
   const { navigation, route } = props;
@@ -40,7 +46,8 @@ export const SelectWager = (props: any) => {
   const user = useSelector(getUser) || {};
   const slipList = useSelector(getPicksList) || [];
   const editPickValue = useSelector(getEditPickValue) || {};
-  const [selectWager, { data: wager, error }] = useSelectWagerMutation<any>();
+  // const [selectWager, { data: wager, error }] = useSelectWagerMutation<any>();
+  const wager = useSelector(getWagerData);
   const [createSlip, { isLoading }] = useCreateSlipMutation<any>();
   const [editSlip, { isLoading: isEditing }] = useEditSlipMutation<any>();
   const pBottom = Utils.isAndroid ? hp("2%") : insets.bottom;
@@ -50,19 +57,19 @@ export const SelectWager = (props: any) => {
   const fullValue = parseFloat(wager?.data?.full_play || "0");
   const safeValue = parseFloat(wager?.data?.safe_play || "0");
   const isFocus = useIsFocused();
-
+  const isSelectWagerLoading = useSelector(getIsSelectWagerLoading);
   const setEditableValue = () => {
     setEntryAmount((editPickValue?.entryAmount ?? 0).toString());
     setSafePlay(editPickValue?.playingType === "safe_play");
   };
   useEffect(() => {
-    getWager();
+    // getWager();
     if (isEdit) {
       setEditableValue();
     } else if (isCreate && entryamount === "0") {
       setEntryAmount("20");
     }
-  }, [isFocus, slipList]);
+  }, [isFocus]);
 
   useEffect(() => {
     const unsubscribe = NetInfo.addEventListener((state: any) => {
@@ -71,20 +78,20 @@ export const SelectWager = (props: any) => {
     return () => unsubscribe();
   }, []);
 
-  const playerData = useMemo(() => {
-    return slipList.map((el: any) => ({
-      _id: el._id,
-      lable_name: el.lable_name,
-      lable_value: el.lable_value,
-      updated_value: el.updated_value,
-      type: el.type,
-    }));
-  }, [slipList]);
+  // const playerData = useMemo(() => {
+  //   return slipList.map((el: any) => ({
+  //     _id: el._id,
+  //     lable_name: el.lable_name,
+  //     lable_value: el.lable_value,
+  //     updated_value: el.updated_value,
+  //     type: el.type,
+  //   }));
+  // }, [slipList]);
 
-  const getWager = useCallback(() => {
-    const payload = { numberOfPlayer: playerData.length, playerData };
-    selectWager(payload);
-  }, [playerData]);
+  // const getWager = useCallback(() => {
+  //   const payload = { numberOfPlayer: playerData.length, playerData };
+  //   selectWager(payload);
+  // }, [playerData]);
 
   const uniquePlayerIDs = useMemo(() => {
     return new Set(slipList.map((el: any) => el._id));
@@ -126,6 +133,10 @@ export const SelectWager = (props: any) => {
     else if (entryamount == "0")
       ErrorToast("Please enter entry amount to submit slip.");
     else if (payout == "0") ErrorToast("Payout must be more than 0.");
+    // else if (fullValue > 10) ErrorToast("Full play must be less than 10.");
+    // else if (safeValue > 10) ErrorToast("Safe play must be less than 10.");
+    else if (isSelectWagerLoading)
+      ErrorToast("Please wait for the wager to load.");
     else {
       (isEdit ? editSlip({ ...payload, id }) : createSlip(payload))
         .then((res: any) => {
@@ -159,12 +170,20 @@ export const SelectWager = (props: any) => {
         </MyText>
       </View>
       <View style={styles.switchCont}>
-        <MyText
-          color={!safePlay ? Appcolors.green : Appcolors.graydisable}
-          style={{ fontFamily: fonts.SemiBold }}
-        >
-          {fullValue}X FULL PLAY
-        </MyText>
+        {isSelectWagerLoading ? (
+          <DotIndicator
+            style={{ maxWidth: wp("20%"), alignSelf: "center" }}
+            color={Appcolors.green}
+            size={6}
+          />
+        ) : (
+          <MyText
+            color={!safePlay ? Appcolors.green : Appcolors.graydisable}
+            style={{ fontFamily: fonts.SemiBold }}
+          >
+            {fullValue}X FULL PLAY
+          </MyText>
+        )}
         <MySwitch isEnabled={safePlay} setIsEnabled={setSafePlay} />
         <MyText
           color={safePlay ? Appcolors.primary : Appcolors.graydisable}
@@ -227,7 +246,7 @@ export const SelectWager = (props: any) => {
       </View>
       <View style={{ marginHorizontal: wp("5%"), marginTop: hp("1%") }}>
         <MyButton
-          isLoading={isLoading || isEditing}
+          isLoading={isLoading || isEditing || isSelectWagerLoading}
           onPress={handleSubmit}
           name={(isEdit ? "edit" : "submit") + " slip"}
           LGStyle={{ height: hp("5%") }}

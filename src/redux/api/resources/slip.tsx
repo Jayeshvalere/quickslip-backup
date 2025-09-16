@@ -117,8 +117,7 @@ interface EditSlipRequest {
 }
 
 interface WagerRequest {
-  playerData: any[];
-  numberOfPlayer: number;
+  wagerItemsList: [];
 }
 
 type BaseQuery = BaseQueryFn<string | FetchArgs, unknown, FetchBaseQueryError>;
@@ -157,9 +156,9 @@ export const slipApicall = createApi({
     }),
     selectWager: builder.mutation<WagerResponse, WagerRequest>({
       query: (data) => ({
-        url: ApiEndpoint.selectWager + data.numberOfPlayer,
+        url: ApiEndpoint.selectWager,
         method: "POST",
-        body: { playerData: data.playerData },
+        body: data.wagerItemsList,
       }),
     }),
     createSlip: builder.mutation<SlipMutationResponse, CreateSlipRequest>({

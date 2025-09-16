@@ -20,7 +20,7 @@ export const PlayerStatDetail = (props: PlayerStatDetailProps) => {
   const onClose = () => setVisible(false);
   const { data, isFetching, error } = useGetPlayerDetailQuery(
     // selectData.playerID || ""
-    selectData._id || ""
+    selectData?.playerId || ""
   );
   // const name = selectData?.name || "-";
   const name = selectData?.playerName || "-";
@@ -44,7 +44,7 @@ export const PlayerStatDetail = (props: PlayerStatDetailProps) => {
           <MaterialIcons name="close" color={Appcolors.white} size={16} />
         </Pressable>
 
-        {Object.keys(data?.data?.playerStats || {})?.length < 1 ? (
+        {Object.keys(data?.data?.stats || {})?.length < 1 ? (
           <QSLoader
             RStyle={{ marginTop: hp("2%") }}
             isLoading={isFetching}
@@ -53,19 +53,23 @@ export const PlayerStatDetail = (props: PlayerStatDetailProps) => {
         ) : null}
         <View style={{ marginVertical: wp("1%") }} />
         <View style={{ marginHorizontal: wp("5%"), gap: wp("1%") }}>
-          {Object.entries(data?.data?.playerStats || {}).map(([key, value]) => {
-            return (
-              <View style={{ flexDirection: "row", gap: wp("1%") }}>
-                <MyText
-                  color={Appcolors.primary}
-                  style={{ fontFamily: fonts.SemiBold }}
-                >
-                  {key}:
-                </MyText>
-                <MyText style={{ fontFamily: fonts.SemiBold }}>{value}</MyText>
-              </View>
-            );
-          })}
+          {Object.entries(data?.data?.stats || {})
+            .slice(0, 5)
+            .map(([key, value]) => {
+              return (
+                <View style={{ flexDirection: "row", gap: wp("1%") }}>
+                  <MyText
+                    color={Appcolors.primary}
+                    style={{ fontFamily: fonts.SemiBold }}
+                  >
+                    {key}:
+                  </MyText>
+                  <MyText style={{ fontFamily: fonts.SemiBold }}>
+                    {String(value).replace(/,$/, "").replace(/,/g, ", ")}
+                  </MyText>
+                </View>
+              );
+            })}
         </View>
       </View>
     </Modal>

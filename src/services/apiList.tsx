@@ -1,6 +1,6 @@
 import Config from "react-native-config";
 
-export const BASE_URL = process.env.EXPO_PUBLIC_DEV;
+export const BASE_URL = process.env.EXPO_PUBLIC_LOCAL;
 export const API_BASE_URL = BASE_URL + "/user/";
 
 const ApiEndpoint = {
@@ -17,11 +17,13 @@ const ApiEndpoint = {
   deleteAccount: "deleteAccount",
   sportsLeagueList: "sportsLeagueList",
   playerListByLeagueId: "playerListByLeagueId/",
-  playerDetails: "playerDetails/",
+  // playerDetails: "playerDetails/",
+  playerDetails: "playerLastStats/",
   promoAndReferralList: "promoAndReferralList/",
   verifyPromoCode: "verifyPromoCode",
   createSlip: "createSlip",
-  selectWager: "selectWager/",
+  // selectWager: "selectWager/",
+  selectWager: "parlayOdds/",
   editSlip: "editSlip/",
   slipList: "slipList/",
   getUserProfile: "getUserProfile/",

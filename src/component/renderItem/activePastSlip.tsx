@@ -16,7 +16,11 @@ import moment from "moment-timezone";
 import { SLIP_RESULT, MATCH_STATUS, PLAYER_RESULT } from "@services/utils";
 import { abbreviations, Utils } from "@services/utils";
 import { useDispatch } from "react-redux";
-import { setEditPickValue, setPicksList } from "@redux/picks";
+import {
+  setEditPickValue,
+  setPicksList,
+  setWagerItemsList,
+} from "@redux/picks";
 
 interface txtType {
   text: string;
@@ -178,6 +182,7 @@ export const ActivePastItem = (props: any) => {
     if (isSlipEditable) {
       let { slipData, ...restData } = item || {};
       dispatch(setPicksList(slipData));
+      dispatch(setWagerItemsList(slipData));
       dispatch(setEditPickValue(restData));
       navigation.navigate(Route.SlipDetails, { data: item, type: "edit" });
     }
