@@ -58,6 +58,7 @@ export const SelectWager = (props: any) => {
   const safeValue = parseFloat(wager?.data?.safe_play || "0");
   const isFocus = useIsFocused();
   const isSelectWagerLoading = useSelector(getIsSelectWagerLoading);
+  const [safeFullPlayArray, setSafeFullPlayArray] = useState<any[]>([]);
   const setEditableValue = () => {
     setEntryAmount((editPickValue?.entryAmount ?? 0).toString());
     setSafePlay(editPickValue?.playingType === "safe_play");
@@ -92,6 +93,74 @@ export const SelectWager = (props: any) => {
   //   const payload = { numberOfPlayer: playerData.length, playerData };
   //   selectWager(payload);
   // }, [playerData]);
+  const calculateSafePlayPayout = (
+    fullPlayPayout: number,
+    slipLength: number
+  ) => {
+    const fullPayout = parseFloat(fullPlayPayout);
+
+    if (slipLength === 3) {
+      return [
+        {
+          label: "3 correct wins",
+          payout: (fullPayout - (fullPayout * 50.5) / 100).toFixed(2),
+        },
+        {
+          label: "2 correct wins",
+          payout: (fullPayout - (fullPayout * 83.5) / 100).toFixed(2),
+        },
+      ];
+    }
+
+    if (slipLength === 4) {
+      return [
+        {
+          label: "4 correct wins",
+          payout: (fullPayout - (fullPayout * 41.5) / 100).toFixed(2),
+        },
+        {
+          label: "3 correct wins",
+          payout: (fullPayout - (fullPayout * 90.5) / 100).toFixed(2),
+        },
+      ];
+    }
+
+    if (slipLength === 5) {
+      return [
+        {
+          label: "5 correct wins",
+          payout: (fullPayout - (fullPayout * 51.5) / 100).toFixed(2),
+        },
+        {
+          label: "4 correct wins",
+          payout: (fullPayout - (fullPayout * 91.5) / 100).toFixed(2),
+        },
+        {
+          label: "3 correct wins",
+          payout: (fullPayout - (fullPayout * 98.5) / 100).toFixed(2),
+        },
+      ];
+    }
+
+    if (slipLength === 6) {
+      return [
+        {
+          label: "6 correct wins",
+          payout: (fullPayout - (fullPayout * 39.5) / 100).toFixed(2),
+        },
+        {
+          label: "5 correct wins",
+          payout: (fullPayout - (fullPayout * 95.5) / 100).toFixed(2),
+        },
+        {
+          label: "4 correct wins",
+          payout: (fullPayout - (fullPayout * 98.5) / 100).toFixed(2),
+        },
+      ];
+    }
+
+    return [];
+  };
 
   const uniquePlayerIDs = useMemo(() => {
     return new Set(slipList.map((el: any) => el._id));
@@ -100,9 +169,30 @@ export const SelectWager = (props: any) => {
   const payout = useMemo(() => {
     const value = parseFloat(entryamount);
     if (isNaN(value) || value <= 0) return "0";
-    const multiplier = safePlay ? safeValue : fullValue;
-    return parseFloat((value * multiplier).toFixed(2)).toString();
-  }, [entryamount, safePlay, safeValue, fullValue]);
+    const fullPlayPayout = parseFloat(
+      (value * fullValue).toFixed(2)
+    ).toString();
+    console.log("fullPlayPayout", safePlay, slipList.length);
+    if (safePlay && slipList.length > 2 && slipList.length < 7) {
+      setSafeFullPlayArray([]);
+      const safePlayPayoutArray = calculateSafePlayPayout(
+        parseFloat(fullPlayPayout),
+        slipList.length
+      );
+      const safePlayPayout = safePlayPayoutArray[0]?.payout;
+      setSafeFullPlayArray(safePlayPayoutArray);
+      return safePlayPayout;
+    } else {
+      setSafeFullPlayArray([]);
+      setSafeFullPlayArray([
+        {
+          label: slipList.length + " correct wins",
+          payout: fullPlayPayout,
+        },
+      ]);
+      return fullPlayPayout;
+    }
+  }, [entryamount, safePlay, fullValue, slipList]);
 
   const payload = useMemo(() => {
     let pwager = wager?.data;
@@ -120,8 +210,18 @@ export const SelectWager = (props: any) => {
       wagerValue: (safePlay ? safeValue : fullValue).toString() + "x",
       safe_play_max_number_of_player: safePlay ? safePlayMaxPlayer : "0",
       safe_play_payout: safePlay ? safePlayPayout : "0",
+      safeFullPlayArray: safeFullPlayArray,
     };
-  }, [wager, entryamount, payout, slipList, safePlay, safeValue, fullValue]);
+  }, [
+    wager,
+    entryamount,
+    payout,
+    slipList,
+    safePlay,
+    safeValue,
+    fullValue,
+    safeFullPlayArray,
+  ]);
 
   const handleSubmit = () => {
     if (!isConnected) {
@@ -169,28 +269,65 @@ export const SelectWager = (props: any) => {
           Select Wager
         </MyText>
       </View>
-      <View style={styles.switchCont}>
-        {isSelectWagerLoading ? (
-          <DotIndicator
-            style={{ maxWidth: wp("20%"), alignSelf: "center" }}
-            color={Appcolors.green}
-            size={6}
+      <View style={{}}>
+        <View style={[styles.switchCont, { marginHorizontal: wp("5%") }]}>
+          {isSelectWagerLoading ? (
+            <DotIndicator
+              style={{ maxWidth: wp("20%"), alignSelf: "center" }}
+              color={Appcolors.green}
+              size={6}
+            />
+          ) : (
+            <MyText
+              color={!safePlay ? Appcolors.green : Appcolors.graydisable}
+              style={{ fontFamily: fonts.SemiBold }}
+            >
+              {fullValue}X FULL PLAY
+              {/* FULL PLAY */}
+            </MyText>
+          )}
+          <MySwitch
+            disabled={!(slipList.length > 2 && slipList.length < 7)}
+            isEnabled={safePlay}
+            setIsEnabled={setSafePlay}
           />
-        ) : (
           <MyText
-            color={!safePlay ? Appcolors.green : Appcolors.graydisable}
+            color={safePlay ? Appcolors.primary : Appcolors.graydisable}
             style={{ fontFamily: fonts.SemiBold }}
           >
-            {fullValue}X FULL PLAY
+            {/* {safeValue}X SAFE PLAY */}
+            SAFE PLAY
           </MyText>
-        )}
-        <MySwitch isEnabled={safePlay} setIsEnabled={setSafePlay} />
-        <MyText
-          color={safePlay ? Appcolors.primary : Appcolors.graydisable}
-          style={{ fontFamily: fonts.SemiBold }}
+        </View>
+        <View
+          style={{
+            height: 1,
+            backgroundColor: Appcolors.grayline,
+            marginTop: 8,
+          }}
+        />
+        <View
+          style={{
+            alignItems: "center",
+            marginHorizontal: wp("5%"),
+          }}
         >
-          {safeValue}X SAFE PLAY
-        </MyText>
+          {safeFullPlayArray?.map((item: any, index: any) => (
+            <MyText
+              key={index}
+              color={Appcolors.white}
+              style={{ fontFamily: fonts.SemiBold, marginBottom: 4 }}
+            >
+              {item?.label?.toUpperCase()}: ${item?.payout}
+            </MyText>
+          ))}
+        </View>
+        <View
+          style={{
+            height: 1,
+            backgroundColor: Appcolors.grayline,
+          }}
+        />
       </View>
       <View style={[styles.switchCont, { marginHorizontal: wp("5%") }]}>
         <Pressable

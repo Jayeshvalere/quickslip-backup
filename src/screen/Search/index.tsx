@@ -16,6 +16,7 @@ import { QSLoader } from "@component/loader";
 import { PlayerStatDetail } from "@component/modal/player";
 import { getCcList } from "@redux/country";
 import { Loading } from "@services/hooks";
+import { updatedData } from "@services/hooks";
 
 const SearchScreen = (props: any) => {
   const [selectedPlayer, setSelectedPlayer] = useState({});
@@ -35,7 +36,7 @@ const SearchScreen = (props: any) => {
 
   const players = useMemo(() => {
     const dta = data?.data?.players ?? [];
-    return dta.slice(0, 10);
+    return updatedData(dta.slice(0, 10));
   }, [data]);
   const isSelectWagerLoading = useSelector(getIsSelectWagerLoading);
 

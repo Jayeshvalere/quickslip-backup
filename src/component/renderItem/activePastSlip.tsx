@@ -26,15 +26,16 @@ interface txtType {
   text: string;
   value: number;
   lable_name: string;
+  market_name: string;
 }
 
 const ArrowButton = memo((props: txtType) => {
-  const { text, value, lable_name } = props;
-  const abbreviation = abbreviations?.[lable_name]
-    ? abbreviations?.[lable_name]
-    : lable_name?.length < 11
-    ? lable_name
-    : `${lable_name.substring(0, 10)}`;
+  const { text, value, lable_name, market_name } = props;
+  const abbreviation = abbreviations?.[market_name]
+  ? abbreviations?.[market_name]
+  : market_name?.length < 11
+  ? market_name
+  : `${market_name.substring(0, 10)}`;
   return (
     <View style={istyle.btnBg}>
       <LinearGradient colors={colors.yellowgd} style={istyle.arrowcont}>
@@ -94,6 +95,7 @@ const PlayerList = memo((props: any) => {
   // const lable_value = item?.lable_value || "";
   const lable_value = "0";
   const lable_name = item?.lable_name || "";
+  const market_name = item?.market_name || "";
   const isLess = item?.type === "less";
 
   const getTimeZonWithFormate = useMemo(() => {
@@ -131,6 +133,7 @@ const PlayerList = memo((props: any) => {
             text={isLess ? "Less" : "More"}
             value={updated_value}
             lable_name={lable_name}
+            market_name={market_name}
           />
         </View>
 

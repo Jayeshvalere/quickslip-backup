@@ -1,28 +1,31 @@
-import React from "react";
+import React, { useEffect } from "react";
 import { Switch } from "react-native-switch";
 import Appcolors from "@services/colors";
 import { StyleSheet } from "react-native";
 
 const MySwitch: React.FC<any> = (props) => {
-  const { isEnabled, setIsEnabled } = props;
-  const marginRight = isEnabled ? -10 : 0;
-  const marginLeft = isEnabled ? 0 : -10;
+  const { isEnabled, setIsEnabled, disabled } = props;
+  useEffect(() => {
+    if (disabled) {
+      setIsEnabled(false);
+    }
+  }, [disabled, isEnabled]);
 
   return (
     <Switch
       {...props}
-      value={isEnabled}
+      disabled={disabled}
+      // value={isEnabled}
+      value={disabled ? false : isEnabled}
       onValueChange={(val) => setIsEnabled(val)}
       circleSize={25}
       backgroundActive={Appcolors.white}
       backgroundInactive={Appcolors.white}
-      circleActiveColor={Appcolors.primary}
-      circleInActiveColor={Appcolors.green}
+      circleActiveColor={disabled ? Appcolors.graydisable : Appcolors.primary}
+      circleInActiveColor={disabled ? Appcolors.graydisable : Appcolors.green}
       changeValueImmediately={true}
       innerCircleStyle={{
         ...styles.innerCircle,
-        marginRight: marginRight,
-        marginLeft: marginLeft,
       }}
       renderActiveText={false}
       switchWidthMultiplier={2.6}

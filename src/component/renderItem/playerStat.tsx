@@ -37,13 +37,14 @@ export const PlayerStats = memo((props: any) => {
   }, [childItem]);
 
   const lable_name = childItem?.lable_name;
+  const market_name = childItem?.market_name;
   //const lable_value = childItem?.lable_value;
   const lable_value = lable_value_New?.points;
-  const abbreviation = abbreviations?.[lable_name]
-    ? abbreviations?.[lable_name]
-    : lable_name?.length < 11
-    ? lable_name
-    : `${lable_name.substring(0, 10)}`;
+  const abbreviation = abbreviations?.[market_name]
+    ? abbreviations?.[market_name]
+    : market_name?.length < 11
+    ? market_name
+    : `${market_name.substring(0, 10)}`;
 
   const selectValue = useMemo(() => {
     return slipList.find((el: any) => checkExist(el, item, childItem));

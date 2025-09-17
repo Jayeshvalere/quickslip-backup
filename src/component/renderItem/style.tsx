@@ -70,7 +70,7 @@ const styles = StyleSheet.create({
     justifyContent: "center",
     alignItems: "center",
   },
-  lessmore: { flexDirection: "row", gap: wp("4%"), marginRight: wp("6%") },
+  lessmore: { flexDirection: "row", gap: wp("4%"), marginRight: wp("3%") },
   lesmorflex: {
     flexDirection: "row",
     gap: wp("2%"),

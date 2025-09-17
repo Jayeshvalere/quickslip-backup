@@ -121,3 +121,29 @@ const styles = StyleSheet.create({
   },
 });
 
+
+
+export const updatedData = (data: any) => {
+  return data?.map((player: any) => {
+    const updatedStats = player?.stat?.map((stat: any) => {
+      let newLabel = stat?.market_name;
+
+      if (newLabel === "Player Bases") {
+        newLabel = "Total Bases";
+      } else if (newLabel?.startsWith("Player ")) {
+        newLabel = newLabel?.replace("Player ", "");
+      }
+
+      return {
+        ...stat,
+        market_name: newLabel,
+      };
+    });
+
+    return {
+      ...player,
+      stat: updatedStats,
+    };
+  });
+};
+

@@ -13,7 +13,7 @@ import { EvilIcons, Ionicons } from "@expo/vector-icons";
 import { LinearGradient } from "expo-linear-gradient";
 import { Images } from "@services/images";
 import Tooltip from "react-native-walkthrough-tooltip";
-import { Utils } from "@services/utils";
+import { abbreviations, Utils } from "@services/utils";
 
 export const SlipPickItem = memo((props: any) => {
   const { item, index, onRemove, onLessMore, onBet } = props;
@@ -27,7 +27,14 @@ export const SlipPickItem = memo((props: any) => {
   const startsAt = item?.matchDateTime || "";
   const value = item?.updated_value || "";
   const lable_name = item?.lable_name || "";
+  const market_name = item?.market_name || "";
   const isLess = item?.type === "less";
+
+  const abbreviation = abbreviations?.[market_name]
+    ? abbreviations?.[market_name]
+    : market_name?.length < 11
+    ? market_name
+    : `${market_name.substring(0, 10)}`;
 
   const getTimeZonWithFormate = useMemo(() => {
     let timezone = moment.tz.guess();
@@ -51,7 +58,7 @@ export const SlipPickItem = memo((props: any) => {
         <View style={styles.slipflex}>
           <PlayerText text1={text1} text2={text2} maxWidth={wp("70%")} />
           <Pressable onPress={onRemove} style={styles.closeIcon}>
-            <EvilIcons name="close" color={colors.white} size={15} />
+            <EvilIcons name="close" color={colors.white} size={16} />
           </Pressable>
         </View>
       </View>
@@ -97,7 +104,7 @@ export const SlipPickItem = memo((props: any) => {
             </MyText>
           </Tooltip>
           <MyText style={[Appstyles.BigSTxt, { maxWidth: wp("28%") }]}>
-            {lable_name}
+            {abbreviation}
           </MyText>
         </View>
         <View style={styles.lessmore}>

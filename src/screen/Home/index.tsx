@@ -17,6 +17,7 @@ import { useGetProfileQuery } from "@api/profile";
 import { SheetManager } from "react-native-actions-sheet";
 import { getCcList } from "@redux/country";
 import { Loading } from "@services/hooks";
+import { updatedData } from "@services/hooks";
 
 const LobbyScreen = (props: any) => {
   const [visible, setVisible] = useState(false);
@@ -104,7 +105,9 @@ const LobbyScreen = (props: any) => {
 
   const getPlayers = () => {
     refetchP()
-      .then((res) => setPlayers(res?.data?.data || []))
+      .then((res) => {
+        setPlayers(updatedData(res?.data?.data || []));
+      })
       .catch(() => setPlayers([]))
       .finally(() => setReLoad(false));
   };

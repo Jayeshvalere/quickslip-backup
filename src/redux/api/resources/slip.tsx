@@ -101,6 +101,7 @@ interface CreateSlipRequest {
   numberOfPlayer: number;
   safe_play_payout: string;
   safe_play_max_number_of_player: string;
+  safeFullPlayArray: any;
 }
 
 interface EditSlipRequest {
@@ -175,6 +176,7 @@ export const slipApicall = createApi({
           wagerValue: data.wagerValue,
           safe_play_max_number_of_player: data.safe_play_max_number_of_player,
           safe_play_payout: data.safe_play_payout,
+          safeFullPlayArray: data.safeFullPlayArray,
         },
       }),
     }),
