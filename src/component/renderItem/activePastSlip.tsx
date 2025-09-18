@@ -182,13 +182,13 @@ export const ActivePastItem = (props: any) => {
   }, [slipResultStatus, isSlipWon, winAmount, entryAmount]);
 
   const onPress = () => {
-    if (isSlipEditable) {
-      let { slipData, ...restData } = item || {};
-      dispatch(setPicksList(slipData));
-      dispatch(setWagerItemsList(slipData));
-      dispatch(setEditPickValue(restData));
-      navigation.navigate(Route.SlipDetails, { data: item, type: "edit" });
-    }
+    // if (isSlipEditable) {
+    //   let { slipData, ...restData } = item || {};
+    //   dispatch(setPicksList(slipData));
+    //   dispatch(setWagerItemsList(slipData));
+    //   dispatch(setEditPickValue(restData));
+    //   navigation.navigate(Route.SlipDetails, { data: item, type: "edit" });
+    // }
   };
 
   return (

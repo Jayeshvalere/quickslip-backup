@@ -238,7 +238,8 @@ export const SelectWager = (props: any) => {
     else if (isSelectWagerLoading)
       ErrorToast("Please wait for the wager to load.");
     else {
-      (isEdit ? editSlip({ ...payload, id }) : createSlip(payload))
+      // (isEdit ? editSlip({ ...payload, id }) : createSlip(payload))
+      createSlip(payload)
         .then((res: any) => {
           if (res.error) {
             let message = res?.error?.data?.message;
