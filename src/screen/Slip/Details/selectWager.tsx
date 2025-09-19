@@ -357,6 +357,7 @@ export const SelectWager = (props: any) => {
                   InputStyle.input,
                   { ...styles.textinp, color: Appcolors.white },
                 ]}
+                maxLength={10}
               />
             }
             toplable={"Entry Amount"}

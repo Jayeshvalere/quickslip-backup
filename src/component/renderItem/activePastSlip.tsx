@@ -197,7 +197,7 @@ export const ActivePastItem = (props: any) => {
         <MyText size={20} style={istyle.boldText}>
           ${entryAmount} - {numberOfPlayer} PICK -{" "}
           <Text style={{ color: isActive ? colors.primary : colors.green }}>
-            {wagerValue} {typeSafe ? "SAFE PLAY" : "FULL PLAY"}
+            {typeSafe ? "SAFE PLAY" : "FULL PLAY"}
           </Text>
         </MyText>
         <MyText size={16}>{dateTime}</MyText>
