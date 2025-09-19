@@ -93,7 +93,7 @@ const PlayerList = memo((props: any) => {
   const startsAt = item?.matchDateTime || "";
   const updated_value = item?.updated_value || "";
   // const lable_value = item?.lable_value || "";
-  const lable_value = "0";
+  const lable_value = item?.isLiveScoring;
   const lable_name = item?.lable_name || "";
   const market_name = item?.market_name || "";
   const isLess = item?.type === "less";
@@ -154,41 +154,93 @@ export const ActivePastItem = (props: any) => {
   const slipData = item?.slipData || [];
   const slipResultStatus = item?.slipResultStatus || "";
   const isSlipWon = item?.slipResultStatus === SLIP_RESULT[1];
-  const isSlipEditable = [true, "true"].includes(item?.isSlipEditable);
+  // const isSlipEditable = [true, "true"].includes(item?.isSlipEditable);
 
   const borderColor = useMemo(() => {
-    if (isSlipEditable) return colors.grayBorder;
+    // if (isSlipEditable) return colors.grayBorder;
     return isSlipWon ? colors.green : colors.white;
-  }, [isSlipEditable, isSlipWon]);
+    // }, [isSlipEditable, isSlipWon]);
+  }, [isSlipWon]);
 
   const winAmount = item?.winAmount || "";
   const entryAmount = item?.entryAmount || "";
   const numberOfPlayer = item?.numberOfPlayer || "";
   const wagerValue = item?.wagerValue || "";
   const totalPayout = item?.totalPayout || "";
-  const safePlayPayout = item?.safe_play_payout || "";
-  const safePlayMaxPlayer = item?.safe_play_max_number_of_player || "";
+  // const safePlayPayout = item?.safe_play_payout || "";
+  // const safePlayMaxPlayer = item?.safe_play_max_number_of_player || "";
+
   const typeSafe = item?.playingType === "safe_play";
   const dateTime = moment(item?.createdAt).format("M/D/YYYY -  hh:mmA");
 
   const fullPlayText = `${numberOfPlayer}/${numberOfPlayer} PAYOUT - $${totalPayout}`;
-  const safePlayText1 = `${numberOfPlayer}/${numberOfPlayer} PAYOUT - $${safePlayPayout}`;
-  const safePlayText2 = `${safePlayMaxPlayer}/${numberOfPlayer} PAYOUT - $${totalPayout}`;
+  // const safePlayText1 = `${numberOfPlayer}/${numberOfPlayer} PAYOUT - $${safePlayPayout}`;
+  // const safePlayText2 = `${safePlayMaxPlayer}/${numberOfPlayer} PAYOUT - $${totalPayout}`;
+
+  // const resultTxt = useMemo(() => {
+  //   if (!slipResultStatus) return typeSafe ? safePlayText1 : fullPlayText;
+  //   const outcome = isSlipWon ? "win" : "loss";
+  //   return `${outcome} - $${isSlipWon ? winAmount : entryAmount}`;
+  // }, [slipResultStatus, isSlipWon, winAmount, entryAmount]);
 
   const resultTxt = useMemo(() => {
-    if (!slipResultStatus) return typeSafe ? safePlayText1 : fullPlayText;
+    if (!slipResultStatus) {
+      if (typeSafe) {
+        // return mapped elements for safe play
+        return (
+          <View style={{ alignItems: "center" }}>
+            {item?.safeFullPlayArray?.map((safeItem: any, idx: number) => {
+              const correct = safeItem?.label?.split(" ")[0];
+              return (
+                <MyText
+                  key={idx}
+                  size={20}
+                  color={colors.white}
+                  style={istyle.boldText}
+                >
+                  {`${correct}/${numberOfPlayer} PAYOUT - $${safeItem?.payout}`}
+                </MyText>
+              );
+            })}
+          </View>
+        );
+      } else {
+        // return simple text for full play
+        return (
+          <MyText size={20} color={colors.white} style={istyle.boldText}>
+            {fullPlayText}
+          </MyText>
+        );
+      }
+    }
+    // for resolved slip (win/loss)
     const outcome = isSlipWon ? "win" : "loss";
-    return `${outcome} - $${isSlipWon ? winAmount : entryAmount}`;
-  }, [slipResultStatus, isSlipWon, winAmount, entryAmount]);
+    return (
+      <MyText
+        size={20}
+        color={slipResultStatus === "loss" ? colors.grayTxt : colors.white}
+        style={istyle.boldText}
+      >
+        {`${outcome} - $${isSlipWon ? winAmount : entryAmount}`}
+      </MyText>
+    );
+  }, [
+    slipResultStatus,
+    isSlipWon,
+    winAmount,
+    entryAmount,
+    typeSafe,
+    item?.safeFullPlayArray,
+  ]);
 
   const onPress = () => {
-    if (isSlipEditable) {
-      let { slipData, ...restData } = item || {};
-      dispatch(setPicksList(slipData));
-      dispatch(setWagerItemsList(slipData));
-      dispatch(setEditPickValue(restData));
-      navigation.navigate(Route.SlipDetails, { data: item, type: "edit" });
-    }
+    // if (isSlipEditable) {
+    //   let { slipData, ...restData } = item || {};
+    //   dispatch(setPicksList(slipData));
+    //   dispatch(setWagerItemsList(slipData));
+    //   dispatch(setEditPickValue(restData));
+    //   navigation.navigate(Route.SlipDetails, { data: item, type: "edit" });
+    // }
   };
 
   return (
@@ -197,7 +249,7 @@ export const ActivePastItem = (props: any) => {
         <MyText size={20} style={istyle.boldText}>
           ${entryAmount} - {numberOfPlayer} PICK -{" "}
           <Text style={{ color: isActive ? colors.primary : colors.green }}>
-            {wagerValue} {typeSafe ? "SAFE PLAY" : "FULL PLAY"}
+            {typeSafe ? "" : wagerValue} {typeSafe ? "SAFE PLAY" : "FULL PLAY"}
           </Text>
         </MyText>
         <MyText size={16}>{dateTime}</MyText>
@@ -219,19 +271,20 @@ export const ActivePastItem = (props: any) => {
       />
 
       <View style={istyle.textcontb}>
-        <MyText
+        {/* <MyText
           size={20}
           color={slipResultStatus === "loss" ? colors.grayTxt : colors.white}
           style={istyle.boldText}
         >
           {resultTxt}
-        </MyText>
+        </MyText> */}
 
-        {typeSafe && isActive ? (
+        {/* {typeSafe && isActive ? (
           <MyText size={20} style={istyle.boldText}>
             {safePlayText2}
           </MyText>
-        ) : null}
+        ) : null} */}
+        {resultTxt}
       </View>
     </Pressable>
   );

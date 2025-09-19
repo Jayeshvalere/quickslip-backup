@@ -238,7 +238,8 @@ export const SelectWager = (props: any) => {
     else if (isSelectWagerLoading)
       ErrorToast("Please wait for the wager to load.");
     else {
-      (isEdit ? editSlip({ ...payload, id }) : createSlip(payload))
+      // (isEdit ? editSlip({ ...payload, id }) : createSlip(payload))
+      createSlip(payload)
         .then((res: any) => {
           if (res.error) {
             let message = res?.error?.data?.message;
@@ -282,8 +283,8 @@ export const SelectWager = (props: any) => {
               color={!safePlay ? Appcolors.green : Appcolors.graydisable}
               style={{ fontFamily: fonts.SemiBold }}
             >
-              {fullValue}X FULL PLAY
-              {/* FULL PLAY */}
+              {/* {fullValue}X FULL PLAY */}
+              FULL PLAY
             </MyText>
           )}
           <MySwitch
@@ -356,6 +357,7 @@ export const SelectWager = (props: any) => {
                   InputStyle.input,
                   { ...styles.textinp, color: Appcolors.white },
                 ]}
+                maxLength={10}
               />
             }
             toplable={"Entry Amount"}

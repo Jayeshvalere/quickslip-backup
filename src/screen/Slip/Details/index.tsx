@@ -64,6 +64,7 @@ const SlipDetailScreen = (props: any) => {
             updated_value: `${Math.max(nextGreater.points, 0)}`,
             updated_over: nextGreater?.over,
             updated_under: nextGreater?.under,
+            isLiveScoring: 0,
           };
           dispatch(setPicksList(newData));
           dispatch(setWagerItemsList(newData));
@@ -83,6 +84,7 @@ const SlipDetailScreen = (props: any) => {
             updated_value: `${Math.max(nextSmaller.points, 0)}`,
             updated_over: nextSmaller?.over,
             updated_under: nextSmaller?.under,
+            isLiveScoring: 0,
           };
           dispatch(setPicksList(newData));
           dispatch(setWagerItemsList(newData));
@@ -93,7 +95,7 @@ const SlipDetailScreen = (props: any) => {
 
   const handleBet = (index: any, type: any) => {
     let newData = [...slipList];
-    newData[index] = { ...newData[index], type };
+    newData[index] = { ...newData[index], type, isLiveScoring: 0 };
     dispatch(setPicksList(newData));
     dispatch(setWagerItemsList(newData));
   };

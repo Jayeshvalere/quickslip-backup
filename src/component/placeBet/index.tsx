@@ -49,6 +49,7 @@ const PlayersPlaceBet = memo((props: any) => {
               updated_value: `${Math.max(nextGreater.points, 0)}`,
               updated_over: nextGreater?.over,
               updated_under: nextGreater?.under,
+              isLiveScoring: 0,
             };
             dispatch(setPicksList(newData));
             dispatch(setWagerItemsList(newData));
@@ -70,6 +71,7 @@ const PlayersPlaceBet = memo((props: any) => {
               updated_value: `${Math.max(nextSmaller.points, 0)}`,
               updated_over: nextSmaller?.over,
               updated_under: nextSmaller?.under,
+              isLiveScoring: 0,
             };
             dispatch(setPicksList(newData));
             dispatch(setWagerItemsList(newData));
@@ -109,6 +111,7 @@ const PlayersPlaceBet = memo((props: any) => {
           type,
           updated_over: multiplierOver_New,
           updated_under: multiplierUnder_New,
+          isLiveScoring: 0,
         });
       } else {
         ErrorToast("Maximum of 10 selections allowed");

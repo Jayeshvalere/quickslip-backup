@@ -33,6 +33,21 @@ const SlipScreen = (props: any) => {
   const pastColors = getButtonColors(!isActive);
   const isFocus = useIsFocused();
 
+  useEffect(() => {
+    // First fetch on mount / when tab changes
+    RefetchData();
+    getProfile();
+
+    // Set interval for every 5 minutes (300000 ms)
+    const interval = setInterval(() => {
+      RefetchData();
+      getProfile();
+    }, 5 * 60 * 1000);
+
+    // Clear interval when screen unmounts or loses focus
+    return () => clearInterval(interval);
+  }, [isActive, isFocus]);
+
   const RefetchData = () => {
     setLoading(true);
     refetch()
@@ -40,10 +55,10 @@ const SlipScreen = (props: any) => {
       .finally(() => setLoading(false));
   };
 
-  useEffect(() => {
-    RefetchData();
-    getProfile();
-  }, [isActive, isFocus]);
+  // useEffect(() => {
+  //   RefetchData();
+  //   getProfile();
+  // }, [isActive, isFocus]);
 
   const onSelect = (type: boolean) => {
     setActive(type);
