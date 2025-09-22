@@ -35,6 +35,8 @@ const LobbyScreen = (props: any) => {
   const [leagues, setLeagues] = useState([]);
 
   const { refetch: getProfile } = useGetProfileQuery(user?._id);
+  // const freshPlayers = players; // state updated from refetchP
+  // useValidSlips(freshPlayers, "home");
 
   const leagueParams = useMemo(() => {
     return "?country=" + ccList?.toString();

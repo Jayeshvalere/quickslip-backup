@@ -135,7 +135,7 @@ const styles = StyleSheet.create({
     ...Appstyles.flexDirectionRowSpaceBt,
     height: hp("5%"),
     padding: wp("1%"),
-    paddingHorizontal: wp("5%"),
+    paddingHorizontal: wp("4%"),
     borderRadius: 45,
     gap: wp("1%"),
   },

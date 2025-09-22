@@ -1,4 +1,4 @@
-import { StyleSheet } from "react-native";
+import { Platform, StyleSheet } from "react-native";
 import colors from "./colors";
 import { hp, wp } from "./dimension";
 import { fonts } from "./fontCustom";
@@ -43,7 +43,7 @@ export const Appstyles = StyleSheet.create({
     borderRadius: 8,
   },
   BigTxt: {
-    fontSize: fontSize.large,
+    fontSize: Platform.OS === "ios" ? fontSize.large : 18.8,
     fontFamily: fonts.Bold,
     maxWidth: wp("42%"),
   },

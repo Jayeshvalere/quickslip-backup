@@ -21,7 +21,7 @@ export const CircleProgress = (props: CircleProgressProps) => {
   const TxtColor = useMemo(() => {
     if (color === Appcolors.transparentgd[0]) return Appcolors.white;
     return color;
-  }, []);
+  }, [value, total]);
 
   return (
     <AnimatedCircularProgress

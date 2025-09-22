@@ -42,7 +42,7 @@ const SlipScreen = (props: any) => {
     const interval = setInterval(() => {
       RefetchData();
       getProfile();
-    }, 5 * 60 * 1000);
+    }, 3 * 60 * 1000);
 
     // Clear interval when screen unmounts or loses focus
     return () => clearInterval(interval);

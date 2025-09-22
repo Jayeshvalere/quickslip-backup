@@ -1,5 +1,5 @@
-import React, { useState } from "react";
-import { View, StyleSheet, Pressable } from "react-native";
+import React, { useEffect, useState } from "react";
+import { View, StyleSheet, Pressable, ScrollView } from "react-native";
 import { MyText } from "@component/text";
 import { EvilIcons, MaterialIcons } from "@expo/vector-icons";
 import Appcolors from "@services/colors";
@@ -18,14 +18,25 @@ interface PlayerStatDetailProps {
 export const PlayerStatDetail = (props: PlayerStatDetailProps) => {
   const { visible, setVisible, selectData } = props;
   const onClose = () => setVisible(false);
-  const { data, isFetching, error } = useGetPlayerDetailQuery(
-    // selectData.playerID || ""
-    selectData?.playerId || ""
+
+  const playerId = selectData?.playerId || "";
+
+  const { data, isFetching, error, refetch } = useGetPlayerDetailQuery(
+    playerId,
+    {
+      skip: !playerId,
+    }
   );
-  // const name = selectData?.name || "-";
+
+  // Refetch whenever player changes
+  useEffect(() => {
+    if (playerId) {
+      refetch();
+    }
+  }, [playerId]);
+
   const name = selectData?.playerName || "-";
   const role = selectData?.role;
-  // const teamSName = selectData?.teamShortName || "-";
   const teamSName = selectData?.teamName || "-";
   const text1 = `${name || "-"}${role ? " (" + role + ")" : ""} - ${
     teamSName || "-"
@@ -44,20 +55,34 @@ export const PlayerStatDetail = (props: PlayerStatDetailProps) => {
           <MaterialIcons name="close" color={Appcolors.white} size={16} />
         </Pressable>
 
-        {Object.keys(data?.data?.stats || {})?.length < 1 ? (
+        {/* Loader handling */}
+        {isFetching ? (
           <QSLoader
             RStyle={{ marginTop: hp("2%") }}
-            isLoading={isFetching}
+            isLoading={true}
+            message={"Loading stats..."}
+          />
+        ) : Object.keys(data?.data?.stats || {}).length < 1 ? (
+          <QSLoader
+            RStyle={{ marginTop: hp("2%") }}
+            isLoading={false}
             message={"No data found"}
           />
-        ) : null}
-        <View style={{ marginVertical: wp("1%") }} />
-        <View style={{ marginHorizontal: wp("5%"), gap: wp("1%") }}>
-          {Object.entries(data?.data?.stats || {})
-            .slice(0, 5)
-            .map(([key, value]) => {
+        ) : (
+          <ScrollView
+            style={styles.scrollArea}
+            contentContainerStyle={{ paddingBottom: hp("2%") }}
+          >
+            {Object.entries(data?.data?.stats || {}).map(([key, value]) => {
               return (
-                <View style={{ flexDirection: "row", gap: wp("1%") }}>
+                <View
+                  key={key}
+                  style={{
+                    flexDirection: "row",
+                    gap: wp("1%"),
+                    marginBottom: hp("0.5%"),
+                  }}
+                >
                   <MyText
                     color={Appcolors.primary}
                     style={{ fontFamily: fonts.SemiBold }}
@@ -70,7 +95,8 @@ export const PlayerStatDetail = (props: PlayerStatDetailProps) => {
                 </View>
               );
             })}
-        </View>
+          </ScrollView>
+        )}
       </View>
     </Modal>
   );
@@ -83,6 +109,7 @@ const styles = StyleSheet.create({
     borderRadius: 10,
     borderWidth: wp("0.2%"),
     borderColor: Appcolors.white,
+    height: hp("40%"), // fixed height modal
   },
   hTxt: {
     fontFamily: fonts.SemiBold,
@@ -102,5 +129,9 @@ const styles = StyleSheet.create({
     width: wp("5%"),
     justifyContent: "center",
     alignItems: "center",
+  },
+  scrollArea: {
+    marginTop: hp("2%"),
+    marginHorizontal: wp("5%"),
   },
 });
