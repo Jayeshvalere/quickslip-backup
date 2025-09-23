@@ -10,8 +10,9 @@ import {
   getWagerItemsList,
   setIsSelectWagerLoading,
 } from "@redux/picks";
-import { StyleSheet, View } from "react-native";
+import { ActivityIndicator, StyleSheet, View } from "react-native";
 import { Modal } from "react-native";
+import Appcolors from "./colors";
 
 export const useLocation = () => {
   const [fetchLocation, { isLoading, error, data }] =
@@ -99,7 +100,9 @@ export const Loading = ({ visible }: { visible: boolean }) => {
       onRequestClose={() => {}} // Required for Android
     >
       <View style={styles.modalBackground}>
-        <View style={styles.activityIndicatorWrapper}></View>
+        <View style={styles.activityIndicatorWrapper}>
+          <ActivityIndicator size="small" color={Appcolors.primary} />
+        </View>
       </View>
     </Modal>
   );

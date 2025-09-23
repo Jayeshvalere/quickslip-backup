@@ -172,7 +172,6 @@ export const SelectWager = (props: any) => {
     const fullPlayPayout = parseFloat(
       (value * fullValue).toFixed(2)
     ).toString();
-    console.log("fullPlayPayout", safePlay, slipList.length);
     if (safePlay && slipList.length > 2 && slipList.length < 7) {
       setSafeFullPlayArray([]);
       const safePlayPayoutArray = calculateSafePlayPayout(

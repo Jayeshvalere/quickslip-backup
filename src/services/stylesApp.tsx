@@ -43,7 +43,7 @@ export const Appstyles = StyleSheet.create({
     borderRadius: 8,
   },
   BigTxt: {
-    fontSize: Platform.OS === "ios" ? fontSize.large : 18.8,
+    fontSize: Platform.OS === "ios" ? 21.5 : 18.8,
     fontFamily: fonts.Bold,
     maxWidth: wp("42%"),
   },
